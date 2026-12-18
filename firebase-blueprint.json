@@ -1,0 +1,422 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public-safe account preferences and RBAC metadata for a verified Veylora customer.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Authentication UID of the account owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Customer full name."
+        },
+        "country": {
+          "type": "string",
+          "enum": ["IN", "US"],
+          "description": "Primary customer jurisdiction (India or United States)."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["INR", "USD"],
+          "description": "Preferred display currency aligned with customer jurisdiction."
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-/]+$",
+          "description": "Preferred IANA timezone identifier."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["USER", "ADMIN", "SUPPORT"],
+          "description": "RBAC role assigned to the account. Defaults to USER; only ADMIN can elevate."
+        },
+        "subscriptionTier": {
+          "type": "string",
+          "enum": ["FREE_PREVIEW", "PRO", "INSTITUTIONAL"],
+          "description": "Current plan tier."
+        },
+        "subscriptionStatus": {
+          "type": "string",
+          "enum": ["ACTIVE_PREVIEW", "PENDING_VERIFICATION", "ACTIVE", "SUSPENDED"],
+          "description": "Current billing lifecycle status."
+        },
+        "mfaStatus": {
+          "type": "string",
+          "enum": ["RECOMMENDED", "TOTP_PLANNED", "ENROLLED"],
+          "description": "Multi-factor authentication posture."
+        },
+        "acceptedTermsAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when user accepted Terms and Privacy Policy."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account profile creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of latest update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "country",
+        "currency",
+        "timezone",
+        "role",
+        "subscriptionTier",
+        "subscriptionStatus",
+        "mfaStatus",
+        "acceptedTermsAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII record for a verified Veylora customer.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 254,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "emailVerified": {
+          "type": "boolean"
+        },
+        "authProvider": {
+          "type": "string",
+          "enum": ["password", "google.com", "mixed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "emailVerified",
+        "authProvider",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator membership marker.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "ZellePaymentConfig": {
+      "title": "ZellePaymentConfig",
+      "description": "Admin-controlled US Zelle manual payment configuration. Disabled until verified.",
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "businessDisplayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "zelleHandle": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "verificationNotice": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 500
+        },
+        "updatedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "enabled",
+        "businessDisplayName",
+        "zelleHandle",
+        "verificationNotice",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "ManualPaymentRequest": {
+      "title": "ManualPaymentRequest",
+      "description": "US manual Zelle verification request awaiting administrator verification.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "country": {
+          "type": "string",
+          "enum": ["US"]
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["USD"]
+        },
+        "planId": {
+          "type": "string",
+          "enum": ["PRO", "INSTITUTIONAL"]
+        },
+        "amountUsd": {
+          "type": "number"
+        },
+        "transferReference": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9\\-_]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["PENDING_ADMIN_VERIFICATION", "VERIFIED", "REJECTED"]
+        },
+        "reviewerNotes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "country",
+        "currency",
+        "planId",
+        "amountUsd",
+        "transferReference",
+        "status",
+        "reviewerNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SecurityAuditLog": {
+      "title": "SecurityAuditLog",
+      "description": "Immutable append-only security and authentication audit event.",
+      "type": "object",
+      "properties": {
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 64,
+          "pattern": "^[A-Z0-9_]+$"
+        },
+        "resource": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 128
+        },
+        "country": {
+          "type": "string",
+          "enum": ["IN", "US"]
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["SUCCESS", "DENIED", "PENDING"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "actorUid",
+        "action",
+        "resource",
+        "country",
+        "outcome",
+        "createdAt"
+      ]
+    },
+    "WatchlistItem": {
+      "title": "WatchlistItem",
+      "description": "Saved stock symbol in a verified user's personal watchlist.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9.\\-]+$"
+        },
+        "market": {
+          "type": "string",
+          "enum": ["IN", "US"]
+        },
+        "exchange": {
+          "type": "string",
+          "enum": ["NSE", "BSE", "NASDAQ", "NYSE"]
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "symbol", "market", "exchange", "addedAt"]
+    },
+    "PriceAlert": {
+      "title": "PriceAlert",
+      "description": "User-configured demonstration price alert rule.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20,
+          "pattern": "^[A-Z0-9.\\-]+$"
+        },
+        "condition": {
+          "type": "string",
+          "enum": ["ABOVE", "BELOW"]
+        },
+        "targetPrice": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["INR", "USD"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "symbol",
+        "condition",
+        "targetPrice",
+        "currency",
+        "active",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Account preferences, country/currency, and RBAC metadata for verified customers."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated PII subcollection (email, verification state, auth provider)."
+    },
+    "/users/{userId}/watchlist/{symbol}": {
+      "schema": { "$ref": "#/entities/WatchlistItem" },
+      "description": "User-owned saved stock watchlist entries."
+    },
+    "/users/{userId}/alerts/{alertId}": {
+      "schema": { "$ref": "#/entities/PriceAlert" },
+      "description": "User-owned demonstration price alert rules."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator allowlist documents."
+    },
+    "/paymentsConfig/{configId}": {
+      "schema": { "$ref": "#/entities/ZellePaymentConfig" },
+      "description": "Admin-controlled manual payment configuration (docId: zelle)."
+    },
+    "/manualPaymentRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ManualPaymentRequest" },
+      "description": "US Zelle manual payment verification queue requiring admin review."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SecurityAuditLog" },
+      "description": "Append-only security audit log entries."
+    }
+  }
+}

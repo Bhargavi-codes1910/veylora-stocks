@@ -1,0 +1,66 @@
+server:
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: framework
+  error:
+    include-message: never
+    include-binding-errors: never
+    include-stacktrace: never
+    include-exception: false
+
+spring:
+  application:
+    name: veylora-backend
+  datasource:
+    url: jdbc:mysql://${DB_HOST:127.0.0.1}:${DB_PORT:3306}/${DB_NAME:veylora}?useSSL=true&requireSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: ${DB_USER:veylora_app}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 15000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+
+veylora:
+  firebase:
+    enabled: ${FIREBASE_ENABLED:true}
+    project-id: ${FIREBASE_PROJECT_ID:}
+    bootstrap-admin-email: ${BOOTSTRAP_ADMIN_EMAIL:}
+  security:
+    cors-allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000}
+    rate-limit-per-minute: ${RATE_LIMIT_REQUESTS_PER_MINUTE:90}
+    rate-limit-auth-per-minute: ${RATE_LIMIT_AUTH_REQUESTS_PER_MINUTE:20}
+  market-data:
+    live-enabled: ${MARKET_DATA_LIVE_ENABLED:false}
+    provider-name: ${MARKET_DATA_PROVIDER_NAME:DEMO}
+    api-key: ${MARKET_DATA_API_KEY:}
+  billing:
+    live-payments-enabled: false
+
+springdoc:
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /swagger-ui.html
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /v3/api-docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never

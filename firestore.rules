@@ -1,0 +1,401 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Hardened Primitives
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() &&
+        request.auth.token.email == 'bhargavib1910@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerified() && (
+          exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+          (
+            exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+            get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ADMIN'
+          )
+        )
+      );
+    }
+
+    function isSupport() {
+      return isVerified() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'SUPPORT';
+    }
+
+    // -------------------------------------------------------------------------
+    // Entity Validation Blueprints
+    // -------------------------------------------------------------------------
+    function isValidUserProfile(data) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'country', 'currency', 'timezone',
+          'role', 'subscriptionTier', 'subscriptionStatus', 'mfaStatus',
+          'acceptedTermsAt', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'displayName', 'country', 'currency', 'timezone',
+          'role', 'subscriptionTier', 'subscriptionStatus', 'mfaStatus',
+          'acceptedTermsAt', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 100 &&
+        data.country in ['IN', 'US'] &&
+        data.currency in ['INR', 'USD'] &&
+        ((data.country == 'IN' && data.currency == 'INR') || (data.country == 'US' && data.currency == 'USD')) &&
+        data.timezone is string && data.timezone.size() >= 3 && data.timezone.size() <= 64 &&
+        data.timezone.matches('^[a-zA-Z0-9_\\-/]+$') &&
+        data.role in ['USER', 'ADMIN', 'SUPPORT'] &&
+        data.subscriptionTier in ['FREE_PREVIEW', 'PRO', 'INSTITUTIONAL'] &&
+        data.subscriptionStatus in ['ACTIVE_PREVIEW', 'PENDING_VERIFICATION', 'ACTIVE', 'SUSPENDED'] &&
+        data.mfaStatus in ['RECOMMENDED', 'TOTP_PLANNED', 'ENROLLED'] &&
+        data.acceptedTermsAt is timestamp &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivateInfo(data) {
+      return data.keys().hasAll([
+          'uid', 'email', 'emailVerified', 'authProvider', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'email', 'emailVerified', 'authProvider', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 254 &&
+        data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$') &&
+        data.emailVerified is bool &&
+        data.authProvider in ['password', 'google.com', 'mixed'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['uid', 'grantedAt']) &&
+        data.keys().hasOnly(['uid', 'grantedAt']) &&
+        isValidId(data.uid) &&
+        data.grantedAt is timestamp;
+    }
+
+    function isValidZelleConfig(data) {
+      return data.keys().hasAll([
+          'enabled', 'businessDisplayName', 'zelleHandle',
+          'verificationNotice', 'updatedBy', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'enabled', 'businessDisplayName', 'zelleHandle',
+          'verificationNotice', 'updatedBy', 'updatedAt'
+        ]) &&
+        data.enabled is bool &&
+        data.businessDisplayName is string && data.businessDisplayName.size() >= 2 && data.businessDisplayName.size() <= 120 &&
+        data.zelleHandle is string && data.zelleHandle.size() <= 120 &&
+        data.verificationNotice is string && data.verificationNotice.size() >= 10 && data.verificationNotice.size() <= 500 &&
+        isValidId(data.updatedBy) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidManualPaymentRequest(data) {
+      return data.keys().hasAll([
+          'uid', 'country', 'currency', 'planId', 'amountUsd',
+          'transferReference', 'status', 'reviewerNotes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'country', 'currency', 'planId', 'amountUsd',
+          'transferReference', 'status', 'reviewerNotes', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.country == 'US' &&
+        data.currency == 'USD' &&
+        data.planId in ['PRO', 'INSTITUTIONAL'] &&
+        data.amountUsd is number && data.amountUsd > 0 && data.amountUsd <= 10000 &&
+        data.transferReference is string && data.transferReference.size() >= 4 && data.transferReference.size() <= 64 &&
+        data.transferReference.matches('^[a-zA-Z0-9\\-_]+$') &&
+        data.status in ['PENDING_ADMIN_VERIFICATION', 'VERIFIED', 'REJECTED'] &&
+        data.reviewerNotes is string && data.reviewerNotes.size() <= 300 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll([
+          'actorUid', 'action', 'resource', 'country', 'outcome', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'actorUid', 'action', 'resource', 'country', 'outcome', 'createdAt'
+        ]) &&
+        isValidId(data.actorUid) &&
+        data.action is string && data.action.size() >= 3 && data.action.size() <= 64 &&
+        data.action.matches('^[A-Z0-9_]+$') &&
+        data.resource is string && data.resource.size() >= 2 && data.resource.size() <= 128 &&
+        data.country in ['IN', 'US'] &&
+        data.outcome in ['SUCCESS', 'DENIED', 'PENDING'] &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidStockSymbolId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 20 && id.matches('^[A-Z0-9._\\-]+$');
+    }
+
+    function isValidWatchlistItem(data) {
+      return data.keys().hasAll(['uid', 'symbol', 'market', 'exchange', 'addedAt']) &&
+        data.keys().hasOnly(['uid', 'symbol', 'market', 'exchange', 'addedAt']) &&
+        isValidId(data.uid) &&
+        isValidStockSymbolId(data.symbol) &&
+        data.market in ['IN', 'US'] &&
+        data.exchange in ['NSE', 'BSE', 'NASDAQ', 'NYSE'] &&
+        data.addedAt is timestamp;
+    }
+
+    function isValidPriceAlert(data) {
+      return data.keys().hasAll([
+          'uid', 'symbol', 'condition', 'targetPrice', 'currency',
+          'active', 'note', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'symbol', 'condition', 'targetPrice', 'currency',
+          'active', 'note', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        isValidStockSymbolId(data.symbol) &&
+        data.condition in ['ABOVE', 'BELOW'] &&
+        data.targetPrice is number && data.targetPrice > 0 && data.targetPrice <= 10000000 &&
+        data.currency in ['INR', 'USD'] &&
+        data.active is bool &&
+        data.note is string && data.note.size() <= 160 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isVerified() && (isOwner(userId) || isAdmin() || isSupport());
+      allow list: if isVerified() && (isAdmin() || isSupport());
+
+      allow create: if isValidId(userId) &&
+        isVerified() &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().role == 'USER' &&
+        incoming().subscriptionTier == 'FREE_PREVIEW' &&
+        incoming().subscriptionStatus == 'ACTIVE_PREVIEW' &&
+        incoming().acceptedTermsAt == request.time &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId) &&
+        isVerified() &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().acceptedTermsAt == existing().acceptedTermsAt &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Action 1: Owner updates their own regional preferences or MFA posture
+          (
+            isOwner(userId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'country', 'currency', 'timezone', 'mfaStatus', 'updatedAt'])
+          ) ||
+          // Action 2: Admin updates role or subscription status
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['role', 'subscriptionTier', 'subscriptionStatus', 'updatedAt'])
+          )
+        );
+
+      allow delete: if false;
+
+      // Isolated PII subcollection
+      match /private/{docId} {
+        allow get: if isValidId(userId) && docId == 'profile' && isVerified() && (isOwner(userId) || isAdmin());
+        allow list: if false;
+
+        allow create: if isValidId(userId) &&
+          docId == 'profile' &&
+          isVerified() &&
+          isOwner(userId) &&
+          isValidUserPrivateInfo(incoming()) &&
+          incoming().uid == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId) &&
+          docId == 'profile' &&
+          isVerified() &&
+          isOwner(userId) &&
+          isValidUserPrivateInfo(incoming()) &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['email', 'emailVerified', 'authProvider', 'updatedAt']);
+
+        allow delete: if false;
+      }
+
+      // User-owned Stock Watchlist
+      match /watchlist/{symbolId} {
+        allow get: if isValidId(userId) && isValidStockSymbolId(symbolId) && isVerified() && isOwner(userId);
+        allow list: if isValidId(userId) && isVerified() && isOwner(userId);
+
+        allow create: if isValidId(userId) &&
+          isValidStockSymbolId(symbolId) &&
+          isVerified() &&
+          isOwner(userId) &&
+          exists(/databases/$(database)/documents/users/$(userId)) &&
+          isValidWatchlistItem(incoming()) &&
+          incoming().uid == request.auth.uid &&
+          incoming().symbol == symbolId &&
+          incoming().addedAt == request.time;
+
+        allow update: if false;
+
+        allow delete: if isValidId(userId) &&
+          isValidStockSymbolId(symbolId) &&
+          isVerified() &&
+          isOwner(userId);
+      }
+
+      // User-owned Demonstration Price Alerts
+      match /alerts/{alertId} {
+        allow get: if isValidId(userId) && isValidId(alertId) && isVerified() && isOwner(userId);
+        allow list: if isValidId(userId) && isVerified() && isOwner(userId);
+
+        allow create: if isValidId(userId) &&
+          isValidId(alertId) &&
+          isVerified() &&
+          isOwner(userId) &&
+          exists(/databases/$(database)/documents/users/$(userId)) &&
+          isValidPriceAlert(incoming()) &&
+          incoming().uid == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+
+        allow update: if isValidId(userId) &&
+          isValidId(alertId) &&
+          isVerified() &&
+          isOwner(userId) &&
+          isValidPriceAlert(incoming()) &&
+          incoming().uid == existing().uid &&
+          incoming().symbol == existing().symbol &&
+          incoming().currency == existing().currency &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['condition', 'targetPrice', 'active', 'note', 'updatedAt']);
+
+        allow delete: if isValidId(userId) &&
+          isValidId(alertId) &&
+          isVerified() &&
+          isOwner(userId);
+      }
+    }
+
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isValidId(userId) && isAdmin() && isValidAdminRecord(incoming()) && incoming().uid == userId && incoming().grantedAt == request.time;
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    match /paymentsConfig/{configId} {
+      allow get: if isValidId(configId) && configId == 'zelle' && (
+        isAdmin() ||
+        (isVerified() && resource.data.enabled == true)
+      );
+      allow list: if false;
+      allow create, update: if isValidId(configId) &&
+        configId == 'zelle' &&
+        isAdmin() &&
+        isValidZelleConfig(incoming()) &&
+        incoming().updatedBy == request.auth.uid &&
+        incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /manualPaymentRequests/{requestId} {
+      allow get: if isValidId(requestId) && isVerified() && (
+        existing().uid == request.auth.uid || isAdmin() || isSupport()
+      );
+      allow list: if isVerified() && (
+        resource.data.uid == request.auth.uid || isAdmin() || isSupport()
+      );
+
+      allow create: if isValidId(requestId) &&
+        isVerified() &&
+        isValidManualPaymentRequest(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().status == 'PENDING_ADMIN_VERIFICATION' &&
+        incoming().reviewerNotes == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/paymentsConfig/zelle) &&
+        get(/databases/$(database)/documents/paymentsConfig/zelle).data.enabled == true;
+
+      // Only ADMIN can transition verification status or review notes
+      allow update: if isValidId(requestId) &&
+        isAdmin() &&
+        isValidManualPaymentRequest(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().country == existing().country &&
+        incoming().currency == existing().currency &&
+        incoming().planId == existing().planId &&
+        incoming().amountUsd == existing().amountUsd &&
+        incoming().transferReference == existing().transferReference &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'reviewerNotes', 'updatedAt']);
+
+      allow delete: if false;
+    }
+
+    match /auditLogs/{logId} {
+      allow get: if isValidId(logId) && isVerified() && (
+        existing().actorUid == request.auth.uid || isAdmin() || isSupport()
+      );
+      allow list: if isVerified() && (
+        resource.data.actorUid == request.auth.uid || isAdmin() || isSupport()
+      );
+      allow create: if isValidId(logId) &&
+        isVerified() &&
+        isValidAuditLog(incoming()) &&
+        incoming().actorUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+  }
+}

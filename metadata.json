@@ -1,0 +1,6 @@
+{
+  "name": "Veylora by APPLETTEK",
+  "description": "Veylora is a cross-border financial intelligence and portfolio workspace by APPLETTEK for customers in India and the United States.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

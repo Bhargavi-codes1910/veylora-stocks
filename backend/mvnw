@@ -1,0 +1,45 @@
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Apache Maven Wrapper startup script (only-script distribution)
+# ----------------------------------------------------------------------------
+set -eu
+
+BASE_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+PROPS_FILE="$BASE_DIR/.mvn/wrapper/maven-wrapper.properties"
+
+if [ ! -f "$PROPS_FILE" ]; then
+  echo "Cannot find $PROPS_FILE" >&2
+  exit 1
+fi
+
+DIST_URL=$(grep '^distributionUrl=' "$PROPS_FILE" | head -n 1 | cut -d'=' -f2- | tr -d '\r')
+if [ -z "$DIST_URL" ]; then
+  echo "distributionUrl is not set in $PROPS_FILE" >&2
+  exit 1
+fi
+
+M2_USER_HOME="${MAVEN_USER_HOME:-$HOME/.m2}"
+DIST_NAME=$(basename "$DIST_URL" .zip)
+HASH=$(printf '%s' "$DIST_URL" | sha256sum | cut -c1-8)
+TARGET_ROOT="$M2_USER_HOME/wrapper/dists/${DIST_NAME}-${HASH}"
+
+MVN_BIN=$(find "$TARGET_ROOT" -maxdepth 3 -type f -name mvn 2>/dev/null | head -n 1 || true)
+if [ -z "$MVN_BIN" ]; then
+  mkdir -p "$TARGET_ROOT"
+  ZIP_PATH="$TARGET_ROOT/maven-dist.zip"
+  echo "Downloading $DIST_URL"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL "$DIST_URL" -o "$ZIP_PATH"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q "$DIST_URL" -O "$ZIP_PATH"
+  else
+    echo "Neither curl nor wget found to download Maven." >&2
+    exit 1
+  fi
+  unzip -q "$ZIP_PATH" -d "$TARGET_ROOT"
+  rm -f "$ZIP_PATH"
+  MVN_BIN=$(find "$TARGET_ROOT" -maxdepth 3 -type f -name mvn | head -n 1)
+fi
+
+chmod +x "$MVN_BIN"
+exec "$MVN_BIN" "$@"
