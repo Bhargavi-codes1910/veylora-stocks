@@ -1,9 +1,17 @@
+
+server:
+  port: ${PORT:${SERVER_PORT:8080}}
+
 spring:
   datasource:
-    url: jdbc:mysql:///${DB_NAME:veylora}?cloudSqlInstance=${CLOUD_SQL_CONNECTION_NAME}&socketFactory=com.google.cloud.sql.mysql.SocketFactory&useSSL=true&serverTimezone=UTC
+    url: "jdbc:mysql://${DB_HOST}:${DB_PORT:4000}/${DB_NAME:veylora}?sslMode=VERIFY_IDENTITY&serverTimezone=UTC"
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
-      maximum-pool-size: 15
-      minimum-idle: 3
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 20000
   jpa:
     hibernate:
       ddl-auto: validate
