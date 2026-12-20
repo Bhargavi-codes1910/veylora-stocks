@@ -1,43 +1,97 @@
 
-package com.applettek.veylora.security;
+package com.applettek.veylora.config;
 
+import com.applettek.veylora.security.FirebaseTokenVerifier;
+import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.GoogleCredentials;
+import com.google.firebase.FirebaseApp;
+import com.google.firebase.FirebaseOptions;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseAuthException;
-import com.google.firebase.auth.FirebaseToken;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.stereotype.Component;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 
-@Component
-@ConditionalOnProperty(
-        prefix = "veylora.firebase",
-        name = "enabled",
-        havingValue = "true",
-        matchIfMissing = true
-)
-public class FirebaseAdminTokenVerifier implements FirebaseTokenVerifier {
+import java.io.IOException;
+import java.time.Instant;
+import java.util.Date;
 
-    private final FirebaseAuth firebaseAuth;
+@Configuration
+public class FirebaseConfig {
 
-    public FirebaseAdminTokenVerifier(FirebaseAuth firebaseAuth) {
-        this.firebaseAuth = firebaseAuth;
-    }
+    private static final Logger log =
+            LoggerFactory.getLogger(FirebaseConfig.class);
 
-    @Override
-    public VerifiedFirebaseToken verify(String idToken)
-            throws InvalidFirebaseTokenException {
+    @Bean
+    @ConditionalOnProperty(
+            name = "veylora.firebase.enabled",
+            havingValue = "true",
+            matchIfMissing = true
+    )
+    public FirebaseApp firebaseApp(
+            @Value("${veylora.firebase.project-id:}") String projectId
+    ) throws IOException {
+
+        if (!FirebaseApp.getApps().isEmpty()) {
+            return FirebaseApp.getInstance();
+        }
+
+        FirebaseOptions.Builder builder = FirebaseOptions.builder();
+
+        if (projectId != null && !projectId.isBlank()) {
+            builder.setProjectId(projectId.trim());
+        }
+
         try {
-            FirebaseToken decoded = firebaseAuth.verifyIdToken(idToken);
-
-            if (decoded.getUid() == null || decoded.getUid().isBlank()) {
-                throw new InvalidFirebaseTokenException("Missing UID in token.");
+            builder.setCredentials(
+                    GoogleCredentials.getApplicationDefault()
+            );
+        } catch (IOException ex) {
+            if (projectId == null || projectId.isBlank()) {
+                throw new IllegalStateException(
+                        "Configure FIREBASE_PROJECT_ID or Firebase credentials.",
+                        ex
+                );
             }
 
-            return VerifiedFirebaseToken.from(decoded);
+            log.warn(
+                    "Application Default Credentials unavailable; initializing public-key ID token verification only for project {}.",
+                    projectId.trim()
+            );
 
-        } catch (FirebaseAuthException ex) {
-            throw new InvalidFirebaseTokenException(
-                    "Invalid or expired Firebase ID token.", ex
+            builder.setCredentials(
+                    GoogleCredentials.create(
+                            new AccessToken(
+                                    "public-jwks-verification-only",
+                                    Date.from(Instant.now().plusSeconds(3600))
+                            )
+                    )
             );
         }
+
+        return FirebaseApp.initializeApp(builder.build());
+    }
+
+    @Bean
+    @ConditionalOnProperty(
+            name = "veylora.firebase.enabled",
+            havingValue = "true",
+            matchIfMissing = true
+    )
+    public FirebaseAuth firebaseAuth(FirebaseApp firebaseApp) {
+        return FirebaseAuth.getInstance(firebaseApp);
+    }
+
+    @Bean
+    @ConditionalOnMissingBean(FirebaseTokenVerifier.class)
+    public FirebaseTokenVerifier fallbackFirebaseTokenVerifier() {
+        return idToken -> {
+            throw new FirebaseTokenVerifier.InvalidFirebaseTokenException(
+                    "Firebase token verification is disabled."
+            );
+        };
     }
 }
