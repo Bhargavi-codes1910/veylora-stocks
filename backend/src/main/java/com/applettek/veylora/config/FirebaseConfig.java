@@ -85,13 +85,16 @@ public class FirebaseConfig {
         return FirebaseAuth.getInstance(firebaseApp);
     }
 
-    @Bean
-    @ConditionalOnMissingBean(FirebaseTokenVerifier.class)
-    public FirebaseTokenVerifier fallbackFirebaseTokenVerifier() {
-        return idToken -> {
-            throw new FirebaseTokenVerifier.InvalidFirebaseTokenException(
-                    "Firebase token verification is disabled."
-            );
-        };
-    }
+   @Bean
+@ConditionalOnProperty(
+        name = "veylora.firebase.enabled",
+        havingValue = "false"
+)
+public FirebaseTokenVerifier fallbackFirebaseTokenVerifier() {
+    return idToken -> {
+        throw new FirebaseTokenVerifier.InvalidFirebaseTokenException(
+                "Firebase authentication is disabled."
+        );
+    };
+}
 }
