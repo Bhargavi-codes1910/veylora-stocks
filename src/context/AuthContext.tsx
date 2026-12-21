@@ -81,7 +81,7 @@ async function preflightAuthGuard(action: 'login' | 'register' | 'reset', countr
     body: JSON.stringify({ action, country }),
   });
 
-  if (!response.ok) {
+    if (response.status === 429) {
     const data = (await response.json().catch(() => ({}))) as { error?: string };
     throw new Error(data.error || 'Request temporarily throttled. Please try again shortly.');
   }
