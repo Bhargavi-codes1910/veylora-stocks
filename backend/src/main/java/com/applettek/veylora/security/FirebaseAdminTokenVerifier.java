@@ -3,11 +3,7 @@ package com.applettek.veylora.security;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseAuthException;
 import com.google.firebase.auth.FirebaseToken;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
-import org.springframework.stereotype.Component;
 
-@Component
-@ConditionalOnBean(FirebaseAuth.class)
 public class FirebaseAdminTokenVerifier implements FirebaseTokenVerifier {
 
     private final FirebaseAuth firebaseAuth;
