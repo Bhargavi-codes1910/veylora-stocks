@@ -1,7 +1,9 @@
-import { AlertCircle, Check, Lock } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AlertCircle, Check, Loader2 } from 'lucide-react';
 import { CountrySwitchBar } from '../components/CountrySwitchBar';
 import { useAuth } from '../context/AuthContext';
-import { formatCurrency, REGION_CONFIGS, VEYLORA_PLANS } from '../lib/region';
+import { errorMessage, fetchPlans, formatMinor, planPriceMinor, type PlansResponse } from '../lib/billing';
+import { REGION_CONFIGS } from '../lib/region';
 import type { AppRoute } from '../types/veylora';
 
 interface PricingPageProps {
@@ -11,6 +13,17 @@ interface PricingPageProps {
 export function PricingPage({ onNavigate }: PricingPageProps) {
   const { selectedCountry, user } = useAuth();
   const region = REGION_CONFIGS[selectedCountry];
+  const [catalog, setCatalog] = useState<PlansResponse | null>(null);
+  const [catalogError, setCatalogError] = useState('');
+
+  useEffect(() => {
+    fetchPlans()
+      .then(setCatalog)
+      .catch((e: unknown) => setCatalogError(errorMessage(e)));
+  }, []);
+
+  const currency = selectedCountry === 'IN' ? 'INR' : 'USD';
+  const gatewayReady = selectedCountry === 'IN' ? catalog?.razorpayAvailable : catalog?.stripeAvailable;
 
   return (
     <div className="bg-[#F8FAFC] py-14">
@@ -31,45 +44,49 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
           <CountrySwitchBar />
         </div>
 
-        {/* Payments Disabled Honest Notice */}
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 flex items-start gap-3.5">
-          <AlertCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
-          <div className="text-sm text-amber-950 space-y-1">
-            <p className="font-semibold">
-              Live Payment Processing Disabled Pending Business & Compliance Verification
-            </p>
-            <p className="text-amber-900 leading-relaxed">
-              Veylora is currently in preview. Paid checkout, card tokenization, and
-              automated billing remain disabled until merchant accounts, webhook
-              secrets, and legal requirements are finalized.
+        {catalog && !gatewayReady && (
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 flex items-start gap-3.5">
+            <AlertCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+            <p className="text-sm text-amber-950">
+              Online checkout for {region.countryName} is not enabled yet. You can keep using the free plan.
             </p>
           </div>
-        </div>
+        )}
+        {catalogError && (
+          <div className="bg-red-50 border border-red-200 rounded-xl p-5 text-sm text-red-900">
+            Plans could not be loaded: {catalogError}
+          </div>
+        )}
+        {!catalog && !catalogError && (
+          <p className="text-sm text-slate-600 flex items-center gap-2">
+            <Loader2 className="w-4 h-4 animate-spin" />
+            Loading plans. The server may take up to a minute to wake up.
+          </p>
+        )}
 
         {/* Plans Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {VEYLORA_PLANS.map((plan) => {
-            const amount =
-              selectedCountry === 'IN' ? plan.inrMonthly : plan.usdMonthly;
-            const isFree = amount === 0;
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {(catalog?.plans ?? []).map((plan) => {
+            const amount = planPriceMinor(plan, selectedCountry);
+            const isFree = plan.code === 'FREE';
+            const priced = amount !== null && amount > 0;
             return (
               <div
-                key={plan.id}
+                key={plan.code}
                 className="bg-white border border-slate-200 rounded-xl p-7 flex flex-col justify-between"
               >
                 <div>
-                  <h2 className="text-lg font-semibold text-slate-900">
-                    {plan.name}
-                  </h2>
-                  <p className="mt-1 text-xs text-slate-500">{plan.audience}</p>
+                  <h2 className="text-lg font-semibold text-slate-900">{plan.name}</h2>
+                  <p className="mt-1 text-xs text-slate-500">{plan.description}</p>
                   <div className="mt-5 flex items-baseline gap-1.5">
                     <span className="text-3xl font-bold text-slate-900 font-mono tabular-nums">
-                      {formatCurrency(amount, selectedCountry)}
+                      {isFree || priced ? formatMinor(amount ?? 0, currency) : '—'}
                     </span>
                     <span className="text-xs text-slate-500">/ month</span>
                   </div>
                   <p className="mt-2 text-xs font-medium text-slate-600">
-                    {plan.limits}
+                    {plan.maxWatchlists} watchlists · {plan.maxAlerts} alerts
+                    {plan.maxSeats > 1 ? ` · ${plan.maxSeats} seats` : ''}
                   </p>
                   <ul className="mt-5 pt-5 border-t border-slate-100 space-y-2.5 text-sm text-slate-700">
                     {plan.features.map((feat) => (
@@ -88,20 +105,24 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
                       onClick={() => onNavigate(user ? '/dashboard' : '/register')}
                       className="w-full px-4 py-2.5 text-sm font-medium text-white bg-[#0F172A] rounded-lg hover:bg-[#1E3A5F] transition-colors"
                     >
-                      {user ? 'Active in Dashboard' : 'Start Free Preview'}
+                      {user ? 'Open Dashboard' : 'Start Free'}
                     </button>
                   ) : (
                     <button
                       type="button"
-                      onClick={() => onNavigate(user ? '/dashboard' : '/login')}
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-700 bg-slate-100 border border-slate-200 rounded-lg hover:bg-slate-200/70 transition-colors"
+                      disabled={Boolean(user) && (!priced || !gatewayReady)}
+                      onClick={() =>
+                        onNavigate(user ? (`/checkout/${plan.code}` as AppRoute) : '/login')
+                      }
+                      className="w-full px-4 py-2.5 text-sm font-medium text-white bg-[#0F172A] rounded-lg hover:bg-[#1E3A5F] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
-                      <Lock className="w-3.5 h-3.5" />
-                      <span>
-                        {selectedCountry === 'US'
-                          ? 'Preview Billing Status'
-                          : 'Checkout Disabled (Preview)'}
-                      </span>
+                      {!user
+                        ? 'Sign in to subscribe'
+                        : !priced
+                          ? `Not available in ${currency} yet`
+                          : !gatewayReady
+                            ? 'Checkout not enabled yet'
+                            : `Choose ${plan.name}`}
                     </button>
                   )}
                 </div>
@@ -123,21 +144,22 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
             <div className="space-y-3 pt-2 text-sm">
               <div className="border border-slate-200 rounded-lg p-4">
                 <p className="font-semibold text-slate-900">
-                  United States Recurring Billing — Stripe (Evaluated)
+                  United States Monthly Billing — Stripe
                 </p>
                 <p className="mt-1 text-slate-600 text-xs leading-relaxed">
-                  Hosted Stripe Checkout + Customer Portal, signed server-side webhook
-                  verification (`invoice.paid`, `customer.subscription.updated`,
-                  `invoice.payment_failed`), dunning & cancellation handling.
+                  Hosted Stripe Checkout with monthly subscriptions. Payments are
+                  confirmed only by signed server-side webhooks, and renewals,
+                  failed payments, cancellations and refunds are handled automatically.
                 </p>
               </div>
               <div className="border border-slate-200 rounded-lg p-4">
                 <p className="font-semibold text-slate-900">
-                  India Recurring Billing — Razorpay (Evaluated)
+                  India Monthly Billing — Razorpay
                 </p>
                 <p className="mt-1 text-slate-600 text-xs leading-relaxed">
-                  RBI-compliant e-Mandate / UPI AutoPay / tokenized cards via
-                  Razorpay Subscriptions with HMAC-SHA256 server webhook verification.
+                  UPI, cards and netbanking through Razorpay Checkout. Each payment
+                  covers one month and is verified on the server with an HMAC-SHA256
+                  signature and signed webhooks. Renew before your period ends.
                 </p>
               </div>
             </div>

@@ -20,6 +20,12 @@ export type AppRoute =
   | '/watchlist'
   | '/alerts'
   | `/stocks/${string}`
+  | '/subscription'
+  | '/payments'
+  | '/payment-success'
+  | '/payment-failure'
+  | '/admin/billing'
+  | `/checkout/${string}`
   | '/terms'
   | '/privacy';
 

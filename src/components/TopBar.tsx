@@ -18,6 +18,7 @@ export function TopBar({ currentRoute, onNavigate }: TopBarProps) {
     { label: 'Pricing', route: '/pricing' },
     { label: 'Security', route: '/security' },
     { label: 'About', route: '/about' },
+    ...(user ? [{ label: 'Subscription', route: '/subscription' as AppRoute }] : []),
   ];
 
   const isStockSection =

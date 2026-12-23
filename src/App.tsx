@@ -14,7 +14,12 @@ import {
 } from './pages/AuthPages';
 import { DashboardPage } from './pages/DashboardPage';
 import { LandingPage } from './pages/LandingPage';
+import { AdminBillingPage } from './pages/AdminBillingPage';
+import { CheckoutPage } from './pages/CheckoutPage';
+import { PaymentHistoryPage } from './pages/PaymentHistoryPage';
+import { PaymentFailurePage, PaymentSuccessPage } from './pages/PaymentResultPages';
 import { PricingPage } from './pages/PricingPage';
+import { SubscriptionPage } from './pages/SubscriptionPage';
 import { SecurityPage } from './pages/SecurityPage';
 import { StockDashboardPage } from './pages/StockDashboardPage';
 import { StockDetailsPage } from './pages/StockDetailsPage';
@@ -37,6 +42,11 @@ const STATIC_ROUTES: AppRoute[] = [
   '/alerts',
   '/terms',
   '/privacy',
+  '/subscription',
+  '/payments',
+  '/payment-success',
+  '/payment-failure',
+  '/admin/billing',
 ];
 
 function parsePath(pathname: string): AppRoute {
@@ -47,6 +57,12 @@ function parsePath(pathname: string): AppRoute {
     const sym = pathname.slice('/stocks/'.length).trim();
     if (sym && /^[a-zA-Z0-9._\-]{1,20}$/.test(sym)) {
       return `/stocks/${sym.toUpperCase()}`;
+    }
+  }
+  if (pathname.startsWith('/checkout/')) {
+    const code = pathname.slice('/checkout/'.length).trim();
+    if (/^[a-zA-Z]{2,24}$/.test(code)) {
+      return `/checkout/${code.toUpperCase()}`;
     }
   }
   return '/';
@@ -77,6 +93,10 @@ function VeyloraRouter() {
     ? route.slice('/stocks/'.length)
     : null;
 
+  const checkoutPlan = route.startsWith('/checkout/')
+    ? route.slice('/checkout/'.length)
+    : null;
+
   return (
     <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A]">
       <TopBar currentRoute={route} onNavigate={navigate} />
@@ -96,6 +116,12 @@ function VeyloraRouter() {
         {stockDetailSymbol && (
           <StockDetailsPage symbol={stockDetailSymbol} onNavigate={navigate} />
         )}
+        {route === '/subscription' && <SubscriptionPage onNavigate={navigate} />}
+        {route === '/payments' && <PaymentHistoryPage onNavigate={navigate} />}
+        {route === '/payment-success' && <PaymentSuccessPage onNavigate={navigate} />}
+        {route === '/payment-failure' && <PaymentFailurePage onNavigate={navigate} />}
+        {route === '/admin/billing' && <AdminBillingPage onNavigate={navigate} />}
+        {checkoutPlan && <CheckoutPage planCode={checkoutPlan} onNavigate={navigate} />}
         {route === '/terms' && <LegalPage type="terms" onNavigate={navigate} />}
         {route === '/privacy' && <LegalPage type="privacy" onNavigate={navigate} />}
       </main>

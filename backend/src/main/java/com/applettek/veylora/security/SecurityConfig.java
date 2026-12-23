@@ -73,6 +73,11 @@ public class SecurityConfig {
                                 "/api/v1/stocks",
                                 "/api/v1/stocks/*"
                         ).permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/subscriptions/plans").permitAll()
+                        .requestMatchers(HttpMethod.POST,
+                                "/api/v1/payments/razorpay/webhook",
+                                "/api/v1/payments/stripe/webhook"
+                        ).permitAll()
                         .requestMatchers("/actuator/health", "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                         .requestMatchers("/api/v1/admin/**").hasAnyRole("ADMIN", "SUPPORT")
                         .anyRequest().authenticated())

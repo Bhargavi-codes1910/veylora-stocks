@@ -46,7 +46,15 @@ veylora:
     provider-name: ${MARKET_DATA_PROVIDER_NAME:DEMO}
     api-key: ${MARKET_DATA_API_KEY:}
   billing:
-    live-payments-enabled: false
+    live-payments-enabled: ${LIVE_PAYMENTS_ENABLED:false}
+    frontend-base-url: ${FRONTEND_BASE_URL:https://veylora-stocks.web.app}
+    razorpay:
+      key-id: ${RAZORPAY_KEY_ID:}
+      key-secret: ${RAZORPAY_KEY_SECRET:}
+      webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+    stripe:
+      secret-key: ${STRIPE_SECRET_KEY:}
+      webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
 
 springdoc:
   swagger-ui:
