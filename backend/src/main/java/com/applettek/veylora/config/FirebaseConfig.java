@@ -83,6 +83,15 @@ public class FirebaseConfig {
     )
     public FirebaseAuth firebaseAuth(FirebaseApp firebaseApp) {
         return FirebaseAuth.getInstance(firebaseApp);
+    } 
+    @Bean
+    @ConditionalOnProperty(
+            name = "veylora.firebase.enabled",
+            havingValue = "true",
+            matchIfMissing = true
+    )
+    public FirebaseTokenVerifier firebaseAdminTokenVerifier(FirebaseAuth firebaseAuth) {
+        return new FirebaseAdminTokenVerifier(firebaseAuth);
     }
 
    @Bean
