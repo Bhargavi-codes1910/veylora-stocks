@@ -23,7 +23,10 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
   }, []);
 
   const currency = selectedCountry === 'IN' ? 'INR' : 'USD';
-  const gatewayReady = selectedCountry === 'IN' ? catalog?.razorpayAvailable : catalog?.stripeAvailable;
+  const gatewayReady =
+    selectedCountry === 'IN'
+      ? catalog?.razorpayAvailable
+      : catalog?.stripeAvailable || catalog?.razorpayUsdAvailable;
 
   return (
     <div className="bg-[#F8FAFC] py-14">

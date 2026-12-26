@@ -134,7 +134,7 @@ public class BillingService {
     @Transactional(readOnly = true)
     public PlansResponse listPlans() {
         return new PlansResponse(loadPlans().stream().map(BillingService::toDto).toList(),
-                props.razorpayConfigured(), props.stripeConfigured());
+                props.razorpayConfigured(), props.stripeConfigured(), props.razorpayUsdAvailable());
     }
 
     // ------------------------------------------------------------------ subscription state
@@ -261,35 +261,43 @@ public class BillingService {
     @Transactional
     public CheckoutResult createRazorpayOrder(VeyloraPrincipal p, String planCode, String country) {
         props.requireRazorpay();
-        requireCountry(country, "IN");
+        String cc = country == null ? "" : country.trim().toUpperCase();
+        boolean india = "IN".equals(cc);
+        if (!india && !("US".equals(cc) && props.razorpayUsdAvailable())) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "COUNTRY_PROVIDER_MISMATCH",
+                    "This payment method is not available for the selected country.");
+        }
+        String currency = india ? "INR" : "USD";
         Plan plan = paidPlan(planCode);
-        long amount = plan.inrMinor();
+        long amount = india ? plan.inrMinor() : (plan.usdMinor() == null ? 0 : plan.usdMinor());
         if (amount <= 0) {
-            throw new ApiException(HttpStatus.CONFLICT, "PRICE_NOT_CONFIGURED", "This plan has no INR price yet.");
+            throw new ApiException(HttpStatus.CONFLICT, "PRICE_NOT_CONFIGURED",
+                    "This plan has no " + currency + " price yet.");
         }
         String kind = classify(p.userId(), plan);
 
         List<TxRow> reusable = jdbc.query(
                 "SELECT * FROM payment_transactions WHERE user_id = ? AND plan_code = ? AND provider = 'RAZORPAY' "
-                        + "AND status = 'CREATED' AND provider_order_id IS NOT NULL AND created_at > ? "
+                        + "AND currency = ? AND status = 'CREATED' AND provider_order_id IS NOT NULL AND created_at > ? "
                         + "ORDER BY id DESC LIMIT 1",
-                TX_MAPPER, p.userId(), plan.code(), ts(Instant.now().minus(REUSE_WINDOW)));
+                TX_MAPPER, p.userId(), plan.code(), currency, ts(Instant.now().minus(REUSE_WINDOW)));
         if (!reusable.isEmpty() && reusable.get(0).amountMinor() == amount) {
             TxRow t = reusable.get(0);
-            return razorpayResult(t.id(), t.orderId(), amount, plan, p.email());
+            return razorpayResult(t.id(), t.orderId(), amount, currency, plan, p.email());
         }
 
-        long txId = insertTx(p.userId(), plan, kind, "IN", "INR", amount, "RAZORPAY", "CREATED");
-        String orderId = providers.razorpayCreateOrder(amount, "INR", "vey_" + txId,
+        long txId = insertTx(p.userId(), plan, kind, cc, currency, amount, "RAZORPAY", "CREATED");
+        String orderId = providers.razorpayCreateOrder(amount, currency, "vey_" + txId,
                 Map.of("tx_id", String.valueOf(txId), "user_id", String.valueOf(p.userId()), "plan", plan.code()));
         jdbc.update("UPDATE payment_transactions SET provider_order_id = ?, updated_at = ? WHERE id = ?",
                 orderId, ts(Instant.now()), txId);
-        auditEvent(p.userId(), "PAYMENT_ORDER_CREATED", "payment_transactions/" + txId, "IN", AuditOutcome.PENDING);
-        return razorpayResult(txId, orderId, amount, plan, p.email());
+        auditEvent(p.userId(), "PAYMENT_ORDER_CREATED", "payment_transactions/" + txId, cc, AuditOutcome.PENDING);
+        return razorpayResult(txId, orderId, amount, currency, plan, p.email());
     }
 
-    private CheckoutResult razorpayResult(long txId, String orderId, long amount, Plan plan, String email) {
-        return new CheckoutResult("RAZORPAY", txId, orderId, props.razorpayKeyId(), amount, "INR", null,
+    private CheckoutResult razorpayResult(long txId, String orderId, long amount, String currency, Plan plan,
+                                          String email) {
+        return new CheckoutResult("RAZORPAY", txId, orderId, props.razorpayKeyId(), amount, currency, null,
                 plan.code(), plan.name(), email);
     }
 
@@ -585,7 +593,8 @@ public class BillingService {
         if (isEntitled(s, Instant.now()) && target.sortOrder() <= plan(s.planCode()).sortOrder()) {
             throw new ApiException(HttpStatus.BAD_REQUEST, "NOT_AN_UPGRADE", "Choose a higher plan to upgrade.");
         }
-        return "IN".equalsIgnoreCase(country)
+        boolean razorpay = "IN".equalsIgnoreCase(country) || !props.stripeConfigured();
+        return razorpay
                 ? createRazorpayOrder(p, planCode, country)
                 : createStripeCheckout(p, planCode, country);
     }

@@ -17,19 +17,24 @@ class BillingRulesTest {
 
     @Test
     void liveKeysAreRefusedUnlessLivePaymentsEnabled() {
-        BillingProperties testMode = new BillingProperties(false, "rzp_live_abc", "secret", "wh",
+        BillingProperties testMode = new BillingProperties(false, "rzp_live_abc", "secret", "wh", false,
                 "sk_live_abc", "whsec", "https://example.test");
         assertFalse(testMode.razorpayConfigured());
         assertFalse(testMode.stripeConfigured());
 
-        BillingProperties sandbox = new BillingProperties(false, "rzp_test_abc", "secret", "wh",
+        BillingProperties sandbox = new BillingProperties(false, "rzp_test_abc", "secret", "wh", false,
                 "sk_test_abc", "whsec", "https://example.test");
         assertTrue(sandbox.razorpayConfigured());
         assertTrue(sandbox.stripeConfigured());
 
-        BillingProperties unconfigured = new BillingProperties(false, "", "", "", "", "", "https://example.test");
+        BillingProperties unconfigured = new BillingProperties(false, "", "", "", false, "", "", "https://example.test");
         assertFalse(unconfigured.razorpayConfigured());
         assertFalse(unconfigured.stripeConfigured());
+
+        BillingProperties intl = new BillingProperties(false, "rzp_test_abc", "secret", "wh", true,
+                "", "", "https://example.test");
+        assertTrue(intl.razorpayUsdAvailable());
+        assertFalse(sandbox.razorpayUsdAvailable());
     }
 
     @Test

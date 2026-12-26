@@ -36,8 +36,10 @@ export function CheckoutPage({ planCode, onNavigate }: CheckoutPageProps) {
   const plan = plans?.plans.find((p) => p.code === planCode.toUpperCase());
   const amount = plan ? planPriceMinor(plan, selectedCountry) : null;
   const currency = selectedCountry === 'IN' ? 'INR' : 'USD';
-  const providerName = selectedCountry === 'IN' ? 'Razorpay' : 'Stripe';
-  const providerReady = selectedCountry === 'IN' ? plans?.razorpayAvailable : plans?.stripeAvailable;
+  const useRazorpay = selectedCountry === 'IN' || (!plans?.stripeAvailable && Boolean(plans?.razorpayUsdAvailable));
+  const providerName = useRazorpay ? 'Razorpay' : 'Stripe';
+  const providerReady =
+    selectedCountry === 'IN' ? plans?.razorpayAvailable : plans?.stripeAvailable || plans?.razorpayUsdAvailable;
   const canPay = Boolean(user?.emailVerified && plan && amount && amount > 0 && providerReady);
 
   function goTo(path: string, route: AppRoute) {
@@ -52,8 +54,8 @@ export function CheckoutPage({ planCode, onNavigate }: CheckoutPageProps) {
     setError('');
     setBusy(true);
     try {
-      if (selectedCountry === 'IN') {
-        const order = await createRazorpayOrder(plan.code, 'IN');
+      if (useRazorpay) {
+        const order = await createRazorpayOrder(plan.code, selectedCountry);
         await loadRazorpayScript();
         if (!window.Razorpay || !order.orderId || !order.keyId) {
           throw new Error('Checkout is unavailable right now. Please try again later.');
@@ -181,7 +183,7 @@ export function CheckoutPage({ planCode, onNavigate }: CheckoutPageProps) {
               </button>
             )}
             <p className="text-xs text-slate-500">
-              {selectedCountry === 'IN'
+              {useRazorpay
                 ? 'Each payment covers one month. Renew from your subscription page before it ends.'
                 : 'Your card is charged monthly until you cancel. Cancel any time from your subscription page.'}
             </p>

@@ -135,7 +135,7 @@ export function SubscriptionPage({ onNavigate }: SubscriptionPageProps) {
                   <div>
                     <dt className="text-slate-500">Billing</dt>
                     <dd className="text-slate-900">
-                      {sub.provider === 'STRIPE' ? 'Stripe, monthly (USD)' : 'Razorpay, monthly (INR)'}
+                      {sub.provider === 'STRIPE' ? 'Stripe, monthly' : 'Razorpay, monthly'} ({sub.currency})
                     </dd>
                   </div>
                   {sub.pendingPlanCode && (
