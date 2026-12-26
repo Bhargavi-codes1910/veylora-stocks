@@ -244,20 +244,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+        const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       setUser(firebaseUser);
-      if (firebaseUser) {
-        await verifySessionWithServer(firebaseUser);
-        if (firebaseUser.emailVerified) {
-          await syncVerifiedUserProfile(firebaseUser, selectedCountry);
+      try {
+        if (firebaseUser) {
+          await verifySessionWithServer(firebaseUser);
+          if (firebaseUser.emailVerified) {
+            await syncVerifiedUserProfile(firebaseUser, selectedCountry);
+          } else {
+            setProfile(null);
+          }
         } else {
           setProfile(null);
+          setServerVerification(null);
         }
-      } else {
+      } catch {
         setProfile(null);
-        setServerVerification(null);
+      } finally {
+        setAuthReady(true);
       }
-      setAuthReady(true);
     });
     return unsubscribe;
   }, [selectedCountry, syncVerifiedUserProfile, verifySessionWithServer]);
