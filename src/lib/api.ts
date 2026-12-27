@@ -69,6 +69,13 @@ export async function apiFetch<T>(path: string, options: ApiOptions = {}): Promi
     }
   }
   if (!response.ok) {
+    if (response.status >= 502 && response.status <= 504) {
+      throw new ApiError(
+        response.status,
+        'SERVER_UNAVAILABLE',
+        'The server is waking up or temporarily unavailable. Please wait a minute and try again.',
+      );
+    }
     const err = (data ?? {}) as { error?: string; message?: string };
     throw new ApiError(
       response.status,

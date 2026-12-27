@@ -1,3 +1,4 @@
+import { getMarketDayInfo } from './marketCalendar';
 import type { CountryCode, CurrencyCode } from '../types/veylora';
 
 export interface RegionConfig {
@@ -138,9 +139,30 @@ export function getExchangeSessionState(date: Date, country: CountryCode): {
   const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
   const totalMinutes = hour * 60 + minute;
 
+  const localDate = new Intl.DateTimeFormat('en-CA', {
+    timeZone: cfg.timezone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(date);
+  const dayInfo = getMarketDayInfo(localDate, country);
+  const closeMinutes = dayInfo.earlyCloseMinutes ?? cfg.closeMinutes;
+
   const isWeekday = !['Sat', 'Sun'].includes(weekday);
+  const isHoliday = isWeekday && dayInfo.holiday !== null;
   const isRegularSessionOpen =
-    isWeekday && totalMinutes >= cfg.openMinutes && totalMinutes < cfg.closeMinutes;
+    isWeekday && !isHoliday && totalMinutes >= cfg.openMinutes && totalMinutes < closeMinutes;
+
+  let sessionStatusLabel = isRegularSessionOpen ? 'Regular Session Open' : 'Regular Session Closed';
+  if (isHoliday) {
+    sessionStatusLabel = `Market Holiday: ${dayInfo.holiday}`;
+  } else if (dayInfo.earlyCloseMinutes !== null) {
+    const h = Math.floor(dayInfo.earlyCloseMinutes / 60);
+    const m = String(dayInfo.earlyCloseMinutes % 60).padStart(2, '0');
+    sessionStatusLabel += ` (early close ${h > 12 ? h - 12 : h}:${m} ${h >= 12 ? 'PM' : 'AM'})`;
+  } else if (isWeekday && !dayInfo.calendarKnown) {
+    sessionStatusLabel += ' (holiday calendar not loaded)';
+  }
 
   const timeString = new Intl.DateTimeFormat(cfg.locale, {
     timeZone: cfg.timezone,
@@ -162,6 +184,6 @@ export function getExchangeSessionState(date: Date, country: CountryCode): {
     timeString,
     dateString,
     isRegularSessionOpen,
-    sessionStatusLabel: isRegularSessionOpen ? 'Regular Session Open' : 'Regular Session Closed',
+    sessionStatusLabel,
   };
 }
