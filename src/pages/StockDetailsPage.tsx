@@ -9,7 +9,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import { StockSubNav } from '../components/StockSubNav';
-import { useStockMonitor } from '../context/StockMonitorContext';
+import { AlertLimitError, useStockMonitor } from '../context/StockMonitorContext';
 import { findDemoStock, formatStockPrice } from '../data/demoStocks';
 import { formatRegionalDateTime, REGION_CONFIGS } from '../lib/region';
 import type { AppRoute } from '../types/veylora';
@@ -103,17 +103,25 @@ export function StockDetailsPage({ symbol, onNavigate }: StockDetailsPageProps) 
       return;
     }
 
-    await createAlert({
-      stock,
-      condition: alertCondition,
-      targetPrice: Number(num.toFixed(2)),
-      note: alertNote,
-    });
-    setAlertCreatedMsg(
-      `Alert created for ${stock.symbol} ${alertCondition === 'ABOVE' ? 'above' : 'below'} ${formatStockPrice(num, stock.currency)}.`,
-    );
-    setAlertNote('');
-    setShowAlertForm(false);
+    try {
+      await createAlert({
+        stock,
+        condition: alertCondition,
+        targetPrice: Number(num.toFixed(2)),
+        note: alertNote,
+      });
+      setAlertCreatedMsg(
+        `Alert created for ${stock.symbol} ${alertCondition === 'ABOVE' ? 'above' : 'below'} ${formatStockPrice(num, stock.currency)}.`,
+      );
+      setAlertNote('');
+      setShowAlertForm(false);
+    } catch (error) {
+      setAlertError(
+        error instanceof AlertLimitError
+          ? error.message
+          : 'Could not save the alert. Please try again.',
+      );
+    }
   };
 
   return (

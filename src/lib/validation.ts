@@ -84,6 +84,8 @@ export function mapAuthErrorMessage(error: unknown): string {
       return 'Your browser blocked the Google sign-in popup. Please allow popups for this site and try again.';
     case 'auth/operation-not-allowed':
       return 'This sign-in provider is not yet enabled in the Firebase Console (Authentication -> Sign-in method).';
+    case 'auth/signups-closed':
+      return 'New registrations are currently closed. Existing users can sign in.';
     case 'auth/network-request-failed':
       return 'Network connection error while contacting authentication servers.';
     default:

@@ -1,7 +1,10 @@
+import { SIGNUPS_ENABLED } from '../lib/featureFlags';
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
   User,
   createUserWithEmailAndPassword,
+  deleteUser,
+  getAdditionalUserInfo,
   onAuthStateChanged,
   sendEmailVerification,
   sendPasswordResetEmail,
@@ -283,6 +286,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       password: string;
       country: CountryCode;
     }) => {
+      if (!SIGNUPS_ENABLED) {
+        throw Object.assign(new Error('Registrations closed'), { code: 'auth/signups-closed' });
+      }
       await preflightAuthGuard('register', country);
       setSelectedCountryState(country);
       const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
@@ -321,6 +327,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       await preflightAuthGuard('login', targetCountry);
       try {
         const cred = await signInWithPopup(auth, googleProvider);
+        if (!SIGNUPS_ENABLED && getAdditionalUserInfo(cred)?.isNewUser) {
+          try {
+            await deleteUser(cred.user);
+          } catch {
+            await signOut(auth);
+          }
+          throw Object.assign(new Error('Registrations closed'), { code: 'auth/signups-closed' });
+        }
         if (preferredCountry) {
           setSelectedCountryState(preferredCountry);
         }

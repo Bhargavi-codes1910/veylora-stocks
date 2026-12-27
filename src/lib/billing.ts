@@ -114,7 +114,8 @@ export interface AdminSubscription {
 
 export const fetchPlans = () =>
   apiFetch<PlansResponse>('/api/v1/subscriptions/plans', { authenticated: false });
-export const fetchMySubscription = () => apiFetch<MySubscription>('/api/v1/subscriptions/me');
+export const fetchMySubscription = (timeoutMs?: number) =>
+  apiFetch<MySubscription>('/api/v1/subscriptions/me', { timeoutMs });
 export const cancelSubscription = () =>
   apiFetch<MySubscription>('/api/v1/subscriptions/cancel', { method: 'POST' });
 export const downgradeSubscription = (planCode: string) =>

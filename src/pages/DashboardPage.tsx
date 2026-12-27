@@ -22,6 +22,7 @@ import {
   UserCog,
   Users,
 } from 'lucide-react';
+import { DeleteAccountPanel } from '../components/DeleteAccountPanel';
 import { useAuth } from '../context/AuthContext';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import {
@@ -666,6 +667,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
 
               {/* PROFILE & REGION TAB */}
               {tab === 'profile' && (
+                <div className="space-y-6">
                 <form
                   onSubmit={handleProfileSave}
                   className="bg-white border border-slate-200 rounded-xl p-7 space-y-5 max-w-2xl"
@@ -747,6 +749,8 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                     {profileSaving ? 'Saving...' : 'Save Preferences'}
                   </button>
                 </form>
+                <DeleteAccountPanel />
+                </div>
               )}
 
               {/* BILLING & ZELLE TAB */}

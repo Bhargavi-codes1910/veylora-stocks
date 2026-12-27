@@ -239,7 +239,8 @@ service cloud.firestore {
           )
         );
 
-      allow delete: if false;
+      // Owners may delete their own profile (self-service account deletion)
+      allow delete: if isValidId(userId) && isVerified() && isOwner(userId);
 
       // Isolated PII subcollection
       match /private/{docId} {
@@ -265,7 +266,7 @@ service cloud.firestore {
           incoming().updatedAt == request.time &&
           incoming().diff(existing()).affectedKeys().hasOnly(['email', 'emailVerified', 'authProvider', 'updatedAt']);
 
-        allow delete: if false;
+        allow delete: if isValidId(userId) && docId == 'profile' && isVerified() && isOwner(userId);
       }
 
       // User-owned Stock Watchlist

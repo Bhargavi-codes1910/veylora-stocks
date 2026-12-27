@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Eye, EyeOff, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { ApplettekLogo } from '../components/ApplettekLogo';
 import { useAuth } from '../context/AuthContext';
+import { SIGNUPS_ENABLED } from '../lib/featureFlags';
 import {
   mapAuthErrorMessage,
   validateDisplayName,
@@ -301,6 +302,27 @@ export function RegisterPage({ onNavigate }: AuthPageProps) {
       setSubmitting(false);
     }
   };
+
+
+  if (!SIGNUPS_ENABLED) {
+    return (
+      <div className="bg-[#F8FAFC] py-14">
+        <div className="max-w-md mx-auto px-6 bg-white border border-slate-200 rounded-xl p-8 space-y-4 text-center">
+          <h1 className="text-2xl font-bold text-slate-900">New registrations are closed</h1>
+          <p className="text-sm text-slate-600">
+            Veylora is not accepting new accounts right now. Existing users can sign in as usual.
+          </p>
+          <button
+            type="button"
+            onClick={() => onNavigate('/login')}
+            className="px-4 py-2.5 text-sm font-medium text-white bg-[#0F172A] rounded-lg hover:bg-[#1E3A5F]"
+          >
+            Sign in
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-[calc(100vh-8rem)] bg-[#F8FAFC] flex items-center justify-center px-6 py-12">
@@ -767,7 +789,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
     title: '6. Your rights',
     body: [
       'Subject to applicable law (including India\'s Digital Personal Data Protection Act, 2023, and US state privacy laws), you may request access to, correction of, or deletion of your personal data, withdraw consent, and raise a grievance. To make a request, contact us at [privacy contact and grievance officer details to be added].',
-      'Self-service account deletion is planned and not yet available; until then, please contact us.',
+      'You can delete your account yourself from Dashboard, Profile & Region. This removes your sign-in account, profile, watchlist and alerts and cancels any paid plan. Payment records and invoices are kept in anonymized form for tax and legal reasons, and security audit logs are retained.',
     ],
   },
   {

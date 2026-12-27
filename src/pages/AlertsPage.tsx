@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Bell, Plus, Trash2 } from 'lucide-react';
 import { StockSubNav } from '../components/StockSubNav';
-import { useStockMonitor } from '../context/StockMonitorContext';
+import { AlertLimitError, useStockMonitor } from '../context/StockMonitorContext';
 import { DEMO_STOCKS, findDemoStock, formatStockPrice } from '../data/demoStocks';
 import type { AppRoute } from '../types/veylora';
 
@@ -37,13 +37,21 @@ export function AlertsPage({ onNavigate }: AlertsPageProps) {
       return;
     }
 
-    await createAlert({
-      stock: selectedStock,
-      condition,
-      targetPrice: Number(num.toFixed(2)),
-      note,
-    });
-    setNote('');
+    try {
+      await createAlert({
+        stock: selectedStock,
+        condition,
+        targetPrice: Number(num.toFixed(2)),
+        note,
+      });
+      setNote('');
+    } catch (error) {
+      setFormError(
+        error instanceof AlertLimitError
+          ? error.message
+          : 'Could not save the alert. Please try again.',
+      );
+    }
   };
 
   return (

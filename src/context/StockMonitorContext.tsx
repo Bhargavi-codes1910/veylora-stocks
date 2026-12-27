@@ -13,7 +13,11 @@ import {
 import { useAuth } from './AuthContext';
 import { DEMO_STOCKS } from '../data/demoStocks';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
+import { fetchMySubscription } from '../lib/billing';
 import { sanitizeText } from '../lib/validation';
+
+/** Thrown when the user's plan does not allow another alert. */
+export class AlertLimitError extends Error {}
 import type { DemoStock, PriceAlertRule, WatchlistEntry } from '../types/veylora';
 
 interface StockMonitorContextValue {
@@ -163,6 +167,22 @@ export function StockMonitorProvider({ children }: { children: React.ReactNode }
       targetPrice: number;
       note?: string;
     }) => {
+      // Plan limit check. It fails open if the billing server cannot be reached quickly,
+      // and it is enforced in the app only (alerts are stored in Firestore).
+      if (user) {
+        try {
+          const sub = await fetchMySubscription(8000);
+          if (alerts.length >= sub.maxAlerts) {
+            throw new AlertLimitError(
+              `Your ${sub.planName} plan allows up to ${sub.maxAlerts} alerts. Delete an alert or upgrade your plan to add more.`,
+            );
+          }
+        } catch (error) {
+          if (error instanceof AlertLimitError) {
+            throw error;
+          }
+        }
+      }
       const safeNote = sanitizeText(note, 160);
       const alertId = `alt_${stock.symbol.replace(/[^A-Z0-9]/g, '')}_${Date.now()}`;
       const newRule: PriceAlertRule = {
@@ -198,7 +218,7 @@ export function StockMonitorProvider({ children }: { children: React.ReactNode }
         }
       }
     },
-    [user, canPersistToFirestore, writeAuditLog],
+    [user, alerts, canPersistToFirestore, writeAuditLog],
   );
 
   const toggleAlertActive = useCallback(

@@ -43,9 +43,9 @@ Trademark clearance of the name · SEC/Texas regulatory classification · market
 | P1-a | Show data sources and timestamps; label demo/delayed/real-time | P1 | DEV | 15 Jan 2027 | Partly done (demo labels exist) | Not tested | Screenshots per data type |
 | P1-b | Verify market holidays, early closes, DST | P1 | DEV | 31 Jan 2027 | Open | Not tested | Test cases for NSE/BSE/NYSE/NASDAQ |
 | P1-c | Test verification, password recovery, Google sign-in | P1 | DEV | 10 Jan 2027 | Verification works; others open | Partly tested | Test log |
-| P1-d | Account and data deletion | P1 | DEV + LEGAL | 31 Jan 2027 | Open | n/a | Working delete flow + policy |
+| P1-d | Account and data deletion | P1 | DEV + LEGAL | 31 Jan 2027 | Built, awaiting deploy and live test (Dashboard > Profile & Region > Delete account). Payment records kept anonymized | Not tested live | Test deletion with a throwaway account; retention wording approved by LEGAL |
 | P1-e | Alert create/modify/cancel/delivery | P1 | DEV | 31 Jan 2027 | Create and pause/delete shown in demo; delivery not built | Partly tested | Delivery test |
-| P1-f | Enforce subscription limits | P1 | DEV | 31 Jan 2027 | Open | n/a | Limit tests |
+| P1-f | Enforce subscription limits | P1 | DEV | 31 Jan 2027 | Alert limit enforced in the app (not server-side). Watchlist count and team seats not enforced (single watchlist, no team accounts yet) | Not tested live | Create alerts past the limit on Free plan |
 | P1-g | Cancellation, refunds, payment history | P1 | DEV | 15 Jan 2027 | Built; cancellation and refund untested | Payment history seen | Test-mode cancel and refund runs |
 | P1-h | Official contact information and support | P1 | MGMT (details) + DEV | 10 Jan 2027 | Open: details needed | n/a | Contact page and footer |
 | P1-i | Mobile, accessibility, performance | P1 | DEV | 15 Feb 2027 | Open | Not tested | Lighthouse and device test report |
@@ -54,6 +54,10 @@ Trademark clearance of the name · SEC/Texas regulatory classification · market
 | SEC-1 | MFA for admin accounts | P0 | DEV | 31 Jan 2027 | Open (MFA currently "recommended") | n/a | Admin MFA enforced |
 | SEC-2 | Secret management, monitoring, incident response, backups | P0 | DEV + SEC | 15 Feb 2027 | Secrets kept in Render env vars; rest open | Partly verified | Runbook and restore test |
 
-## D. Release decision (as stated in the review; unchanged by this work)
+## D. Sign-up control
+
+New registrations can be closed by setting `VITE_SIGNUPS_ENABLED=false` in `.env.production` and redeploying. This is an app-level switch only. To also block sign-ups in Firebase itself, use Firebase Console > Authentication > Settings > User actions (if available on the project's plan).
+
+## E. Release decision (as stated in the review; unchanged by this work)
 
 Public demo without new account collection: conditional GO · Production onboarding: HOLD · Paid subscriptions: NO-GO · Live market data: NO-GO · AI recommendations: HOLD.

@@ -17,10 +17,12 @@ export class ApiError extends Error {
 }
 
 interface ApiOptions {
-  method?: 'GET' | 'POST' | 'PUT';
+  method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
   body?: unknown;
   /** Attach the Firebase ID token. Defaults to true. */
   authenticated?: boolean;
+  /** Overrides the default 90 second timeout. */
+  timeoutMs?: number;
 }
 
 /**
@@ -42,7 +44,7 @@ export async function apiFetch<T>(path: string, options: ApiOptions = {}): Promi
   }
 
   const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), 90_000);
+  const timer = window.setTimeout(() => controller.abort(), options.timeoutMs ?? 90_000);
   let response: Response;
   try {
     response = await fetch(`${API_BASE}${path}`, {
