@@ -155,6 +155,16 @@ export function Footer({ onNavigate }: FooterProps) {
           information may be delayed, illustrative or inaccurate. Investing involves risk, including
           loss of principal.
         </p>
+        <p className="mt-3 text-xs text-slate-500">
+          Contact:{' '}
+          <a href="mailto:info@applettek.com" className="underline hover:text-slate-700">
+            info@applettek.com
+          </a>{' '}
+          ·{' '}
+          <a href="tel:+18477224913" className="underline hover:text-slate-700">
+            +1 (847) 722-4913
+          </a>
+        </p>
 
         <div className="mt-6 pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-500">
           <p>

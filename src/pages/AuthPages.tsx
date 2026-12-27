@@ -744,7 +744,7 @@ const TERMS_SECTIONS: LegalSection[] = [
   {
     title: '11. Governing law and contact',
     body: [
-      'Governing law and jurisdiction: [to be confirmed by legal counsel]. Contact: [official APPLETTEK support email and postal address to be added].',
+      'Governing law and jurisdiction: [to be confirmed by legal counsel]. Contact APPLETTEK at info@applettek.com or +1 (847) 722-4913. Postal address: [to be added].',
     ],
   },
 ];
@@ -788,7 +788,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
   {
     title: '6. Your rights',
     body: [
-      'Subject to applicable law (including India\'s Digital Personal Data Protection Act, 2023, and US state privacy laws), you may request access to, correction of, or deletion of your personal data, withdraw consent, and raise a grievance. To make a request, contact us at [privacy contact and grievance officer details to be added].',
+      'Subject to applicable law (including India\'s Digital Personal Data Protection Act, 2023, and US state privacy laws), you may request access to, correction of, or deletion of your personal data, withdraw consent, and raise a grievance. To make a request, email info@applettek.com. Grievance officer: [name to be added].',
       'You can delete your account yourself from Dashboard, Profile & Region. This removes your sign-in account, profile, watchlist and alerts and cancels any paid plan. Payment records and invoices are kept in anonymized form for tax and legal reasons, and security audit logs are retained.',
     ],
   },
@@ -807,7 +807,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
   {
     title: '9. Children, changes and contact',
     body: [
-      'Veylora is not intended for anyone under 18. We will post updates to this policy on this page. Contact: [official APPLETTEK support email and postal address to be added].',
+      'Veylora is not intended for anyone under 18. We will post updates to this policy on this page. Contact: info@applettek.com, +1 (847) 722-4913. Postal address: [to be added].',
     ],
   },
 ];
