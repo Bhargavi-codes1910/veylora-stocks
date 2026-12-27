@@ -148,7 +148,15 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-500">
+        <p className="mt-10 text-xs text-slate-500 leading-relaxed max-w-4xl">
+          <span className="font-semibold text-slate-600">Disclaimer: </span>
+          Veylora by APPLETTEK provides stock market monitoring, research and educational information
+          only. It does not provide personalized investment advice or brokerage services. Market
+          information may be delayed, illustrative or inaccurate. Investing involves risk, including
+          loss of principal.
+        </p>
+
+        <div className="mt-6 pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-500">
           <p>
             © {new Date().getFullYear()} APPLETTEK. Veylora is a product by APPLETTEK.
           </p>

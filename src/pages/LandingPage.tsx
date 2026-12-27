@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, Globe2, Lock, ShieldCheck } from 'lucide-react';
 import { CountrySwitchBar } from '../components/CountrySwitchBar';
 import { useAuth } from '../context/AuthContext';
+import { fetchPlans, type BillingPlan } from '../lib/billing';
 import {
   formatCurrency,
   getExchangeSessionState,
@@ -18,6 +19,14 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
   const { user, selectedCountry } = useAuth();
   const [now, setNow] = useState(() => new Date());
   const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const [livePro, setLivePro] = useState<BillingPlan | null>(null);
+
+  // Prices come from the same plan catalog as the Pricing page, so they cannot disagree.
+  useEffect(() => {
+    fetchPlans()
+      .then((res) => setLivePro(res.plans.find((p) => p.code === 'PRO') ?? null))
+      .catch(() => undefined);
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 1000);
@@ -184,13 +193,17 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
               <div>
                 <p className="text-xs text-slate-500">India Pro Tier</p>
                 <p className="mt-0.5 font-mono font-semibold text-slate-900 tabular-nums">
-                  {formatCurrency(1499, 'IN')} / month
+                  {formatCurrency(livePro ? livePro.inrAmountMinor / 100 : proPlan.inrMonthly, 'IN')} / month
                 </p>
               </div>
               <div>
                 <p className="text-xs text-slate-500">United States Pro Tier</p>
                 <p className="mt-0.5 font-mono font-semibold text-slate-900 tabular-nums">
-                  {formatCurrency(19, 'US')} / month
+                  {formatCurrency(
+                    livePro && livePro.usdAmountMinor !== null ? livePro.usdAmountMinor / 100 : proPlan.usdMonthly,
+                    'US',
+                  )}{' '}
+                  / month
                 </p>
               </div>
             </div>

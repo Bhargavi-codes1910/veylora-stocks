@@ -19,6 +19,7 @@ export interface PlansResponse {
   razorpayAvailable: boolean;
   stripeAvailable: boolean;
   razorpayUsdAvailable: boolean;
+  livePaymentsEnabled: boolean;
 }
 
 export type SubscriptionStatus = 'ACTIVE' | 'PENDING' | 'CANCELLED' | 'PAST_DUE' | 'EXPIRED';

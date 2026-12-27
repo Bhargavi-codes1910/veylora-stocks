@@ -134,7 +134,8 @@ public class BillingService {
     @Transactional(readOnly = true)
     public PlansResponse listPlans() {
         return new PlansResponse(loadPlans().stream().map(BillingService::toDto).toList(),
-                props.razorpayConfigured(), props.stripeConfigured(), props.razorpayUsdAvailable());
+                props.razorpayConfigured(), props.stripeConfigured(), props.razorpayUsdAvailable(),
+                props.isLivePaymentsEnabled());
     }
 
     // ------------------------------------------------------------------ subscription state

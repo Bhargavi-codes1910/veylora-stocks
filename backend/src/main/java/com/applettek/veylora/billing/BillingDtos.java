@@ -19,7 +19,7 @@ public final class BillingDtos {
     }
 
     public record PlansResponse(List<PlanDto> plans, boolean razorpayAvailable, boolean stripeAvailable,
-                                boolean razorpayUsdAvailable) {
+                                boolean razorpayUsdAvailable, boolean livePaymentsEnabled) {
     }
 
     public record SubscriptionDto(

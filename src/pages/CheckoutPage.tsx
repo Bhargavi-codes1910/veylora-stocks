@@ -115,6 +115,12 @@ export function CheckoutPage({ planCode, onNavigate }: CheckoutPageProps) {
             Loading plan details. The server may take up to a minute to wake up.
           </p>
         )}
+        {plans && !plans.livePaymentsEnabled && (
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-950">
+            Payments are in test mode. No real money is charged, and paid subscriptions are not yet
+            commercially available.
+          </div>
+        )}
         {plans && !plan && (
           <p className="text-sm text-slate-700">That plan was not found. Please choose a plan from the pricing page.</p>
         )}

@@ -629,37 +629,163 @@ export function LegalPage({
         <h1 className="text-2xl font-bold text-slate-900">
           {type === 'terms' ? 'Veylora Terms of Service' : 'Veylora Privacy Policy'}
         </h1>
-        {type === 'terms' ? (
-          <div className="space-y-4 text-sm text-slate-600 leading-relaxed">
-            <p>
-              Veylora is a product by APPLETTEK. By creating an account, you agree to
-              provide accurate registration details, keep your authentication
-              credentials confidential, and verify your email address before
-              accessing protected workspace features.
-            </p>
-            <p>
-              Veylora is currently provided as an early MVP preview. Paid
-              subscriptions, recurring card billing, and live exchange market-data
-              feeds remain disabled until commercial licensing and compliance checks
-              are completed.
-            </p>
-          </div>
-        ) : (
-          <div className="space-y-4 text-sm text-slate-600 leading-relaxed">
-            <p>
-              APPLETTEK isolates personal account identifiers (such as your verified
-              email address) in restricted user-owned records protected by Firebase
-              Authentication and Firestore Security Rules.
-            </p>
-            <p>
-              Your regional preferences (India / United States, currency, and
-              timezone) are accessible only to your authenticated account and
-              authorized support/admin personnel where strictly necessary for account
-              verification or compliance review.
-            </p>
-          </div>
-        )}
+        <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-3">
+          Draft for legal review. These terms are being finalized and have not yet been approved by
+          APPLETTEK's legal counsel. Items in [square brackets] are still to be confirmed.
+        </p>
+        <div className="space-y-5 text-sm text-slate-600 leading-relaxed">
+          {(type === 'terms' ? TERMS_SECTIONS : PRIVACY_SECTIONS).map((section) => (
+            <section key={section.title} className="space-y-1.5">
+              <h2 className="text-base font-semibold text-slate-900">{section.title}</h2>
+              {section.body.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </section>
+          ))}
+        </div>
       </div>
     </div>
   );
 }
+
+interface LegalSection {
+  title: string;
+  body: string[];
+}
+
+const TERMS_SECTIONS: LegalSection[] = [
+  {
+    title: '1. About Veylora',
+    body: [
+      'Veylora is a stock market monitoring and price alert service provided by APPLETTEK ("we", "us"). It lets you explore market information for India (NSE, BSE) and the United States (NASDAQ, NYSE), keep watchlists, set price alerts and manage a subscription.',
+      'Veylora is currently an early preview. Some data and features are demonstrations and are labelled as such.',
+    ],
+  },
+  {
+    title: '2. Not investment advice',
+    body: [
+      'Veylora provides market monitoring, research and educational information only. It does not provide personalized investment advice, recommendations to buy, sell or hold any security, or brokerage services.',
+      'Market information may be delayed, illustrative or inaccurate. Investing involves risk, including loss of principal. You are solely responsible for your investment decisions and should consult a licensed adviser where appropriate.',
+    ],
+  },
+  {
+    title: '3. Accounts',
+    body: [
+      'You must provide accurate registration details, keep your credentials confidential, and verify your email address before using protected features. You are responsible for activity on your account. You must be at least 18 years old.',
+    ],
+  },
+  {
+    title: '4. Market data and alerts',
+    body: [
+      'Prices and charts shown as demonstration, delayed or real-time data are labelled with their source and timestamp where available. Live exchange data is not offered until the required data licences are in place.',
+      'Alerts are provided on a best-effort basis. We do not guarantee that an alert will be triggered, delivered on time or at all.',
+    ],
+  },
+  {
+    title: '5. Subscriptions and payments',
+    body: [
+      'Paid plans (Pro, Premium, Teams) are billed monthly in Indian rupees (India) or US dollars (United States). Payments are processed by third-party payment providers (Razorpay and, where available, Stripe). We never receive or store your card number or CVV.',
+      'Paid subscriptions are not yet commercially available. While payments run in test mode, no real money is charged.',
+      'You can cancel at any time; access continues until the end of the paid period. Refunds: [refund policy to be confirmed by APPLETTEK].',
+    ],
+  },
+  {
+    title: '6. Acceptable use',
+    body: [
+      'You must not misuse the service, attempt to access other users\' data, interfere with its security, scrape it at scale, or submit confidential banking or brokerage credentials.',
+    ],
+  },
+  {
+    title: '7. AI features',
+    body: [
+      'Veylora does not currently provide AI-generated content. If AI features are added, they will be informational only, may be inaccurate, will not guarantee returns, and will not give personalized investment recommendations.',
+    ],
+  },
+  {
+    title: '8. Intellectual property',
+    body: [
+      'Veylora, its design and software belong to APPLETTEK. Market data and logos remain the property of their respective owners. You receive a limited, non-transferable right to use the service for your personal or internal business use.',
+    ],
+  },
+  {
+    title: '9. Disclaimers and liability',
+    body: [
+      'The service is provided "as is" without warranties of any kind. To the extent permitted by law, APPLETTEK is not liable for investment losses or indirect or consequential damages arising from use of the service. [Liability cap to be confirmed by legal counsel.]',
+    ],
+  },
+  {
+    title: '10. Termination and changes',
+    body: [
+      'You may close your account at any time. We may suspend accounts that breach these terms. We may update these terms and will post the new version here; continued use means you accept the update.',
+    ],
+  },
+  {
+    title: '11. Governing law and contact',
+    body: [
+      'Governing law and jurisdiction: [to be confirmed by legal counsel]. Contact: [official APPLETTEK support email and postal address to be added].',
+    ],
+  },
+];
+
+const PRIVACY_SECTIONS: LegalSection[] = [
+  {
+    title: '1. Who we are',
+    body: [
+      'Veylora is operated by APPLETTEK. This policy explains what personal data we collect, why, who we share it with, how long we keep it, and your rights.',
+    ],
+  },
+  {
+    title: '2. Data we collect',
+    body: [
+      'Account data: your name and email address, and your sign-in method (email and password, or Google). Passwords are handled by Firebase Authentication and are never visible to us.',
+      'Preferences: your country, currency, time zone and security settings.',
+      'Product data: watchlists and price alerts you create.',
+      'Payment data: plan, amount, currency, status, provider transaction identifiers and invoices. We do not collect or store card numbers or CVV values; these are handled by the payment provider.',
+      'Security data: audit events such as sign-in verification and profile changes, and technical data such as IP address and device information needed to protect the service.',
+    ],
+  },
+  {
+    title: '3. How we use your data',
+    body: [
+      'To create and secure your account, provide the service, process subscriptions and send invoices, prevent fraud and abuse, comply with legal obligations, and improve reliability. We do not sell your personal data.',
+    ],
+  },
+  {
+    title: '4. Who we share it with',
+    body: [
+      'Service providers acting for us: Google Firebase (authentication, database and hosting), our backend and database hosting providers, and payment providers Razorpay and, where available, Stripe. They may process data in countries other than yours.',
+      'We may disclose data where required by law or to protect rights and security.',
+    ],
+  },
+  {
+    title: '5. How long we keep it',
+    body: [
+      'We keep account data while your account is active. After you request deletion we delete or anonymize it within [retention period to be confirmed], except records we must keep for tax, accounting or legal reasons (for example invoices and payment records) for [legal retention period to be confirmed].',
+    ],
+  },
+  {
+    title: '6. Your rights',
+    body: [
+      'Subject to applicable law (including India\'s Digital Personal Data Protection Act, 2023, and US state privacy laws), you may request access to, correction of, or deletion of your personal data, withdraw consent, and raise a grievance. To make a request, contact us at [privacy contact and grievance officer details to be added].',
+      'Self-service account deletion is planned and not yet available; until then, please contact us.',
+    ],
+  },
+  {
+    title: '7. Security',
+    body: [
+      'We use Firebase Authentication, access rules that isolate each user\'s data, server-side verification of sign-in tokens and encrypted connections (HTTPS). No system is perfectly secure, and independent security testing is still to be completed.',
+    ],
+  },
+  {
+    title: '8. Cookies and local storage',
+    body: [
+      'We use essential browser storage to keep you signed in and remember your preferences. We do not use advertising trackers. [Analytics usage to be confirmed.]',
+    ],
+  },
+  {
+    title: '9. Children, changes and contact',
+    body: [
+      'Veylora is not intended for anyone under 18. We will post updates to this policy on this page. Contact: [official APPLETTEK support email and postal address to be added].',
+    ],
+  },
+];

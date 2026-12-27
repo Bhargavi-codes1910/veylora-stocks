@@ -71,8 +71,8 @@ export const VEYLORA_PLANS: PlanPricing[] = [
     id: 'PRO',
     name: 'Veylora Pro',
     audience: 'For cross-border India & US professionals',
-    inrMonthly: 1499,
-    usdMonthly: 19,
+    inrMonthly: 249,
+    usdMonthly: 4,
     limits: 'Up to 10 tracked portfolios · Multi-currency tax lots',
     features: [
       'Unified INR & USD net-worth & allocation views',
@@ -82,10 +82,10 @@ export const VEYLORA_PLANS: PlanPricing[] = [
   },
   {
     id: 'INSTITUTIONAL',
-    name: 'Veylora Desk',
+    name: 'Veylora Teams',
     audience: 'For family offices & advisory teams',
-    inrMonthly: 4999,
-    usdMonthly: 59,
+    inrMonthly: 1499,
+    usdMonthly: 20,
     limits: 'Role-based team access · Full audit export',
     features: [
       'Multi-role workspace (Admin, Support, Analyst)',

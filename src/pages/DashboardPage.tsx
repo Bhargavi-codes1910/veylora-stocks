@@ -778,7 +778,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                               <span className="text-xs font-sans font-normal text-slate-500"> / mo</span>
                             </p>
                             <p className="text-xs text-slate-500">
-                              {isCurrent ? 'Current plan' : 'Gateway disabled pending verification'}
+                              {isCurrent ? 'Current plan' : 'Subscribe from the Pricing page'}
                             </p>
                           </div>
                         );
@@ -836,8 +836,12 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                                 onChange={(e) => setPlanChoice(e.target.value as 'PRO' | 'INSTITUTIONAL')}
                                 className="mt-1 w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
                               >
-                                <option value="PRO">Veylora Pro ($19 USD)</option>
-                                <option value="INSTITUTIONAL">Veylora Desk ($59 USD)</option>
+                                <option value="PRO">
+                                  Veylora Pro (${VEYLORA_PLANS.find((p) => p.id === 'PRO')?.usdMonthly} USD)
+                                </option>
+                                <option value="INSTITUTIONAL">
+                                  Veylora Teams (${VEYLORA_PLANS.find((p) => p.id === 'INSTITUTIONAL')?.usdMonthly} USD)
+                                </option>
                               </select>
                             </div>
                             <div>

@@ -47,6 +47,12 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
           <CountrySwitchBar />
         </div>
 
+        {catalog && !catalog.livePaymentsEnabled && (
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-950">
+            Payments are in test mode. No real money is charged, and paid subscriptions are not yet
+            commercially available.
+          </div>
+        )}
         {catalog && !gatewayReady && (
           <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 flex items-start gap-3.5">
             <AlertCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
