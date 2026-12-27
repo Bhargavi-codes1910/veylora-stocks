@@ -77,6 +77,7 @@ public class WebhookService {
         if (!recordEvent("RAZORPAY", eventId, type)) {
             return;
         }
+        log.info("Processing Razorpay webhook event type={}", type);
         JsonNode payload = root.path("payload");
         switch (type) {
             case "payment.captured", "order.paid" -> {
@@ -134,6 +135,7 @@ public class WebhookService {
         if (eventId.isEmpty() || !recordEvent("STRIPE", eventId, type)) {
             return;
         }
+        log.info("Processing Stripe webhook event type={}", type);
         JsonNode obj = event.path("data").path("object");
         switch (type) {
             case "checkout.session.completed" -> {
