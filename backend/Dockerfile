@@ -4,10 +4,10 @@ WORKDIR /workspace
 
 # Cache Maven dependencies before copying application source
 COPY pom.xml .
-RUN mvn -B -q dependency:go-offline
 
+RUN for i in 1 2 3 4 5 6; do mvn -B -q dependency:go-offline && break; echo "dependency download failed, retry $i"; sleep 45; done; true
 COPY src ./src
-RUN mvn -B -DskipTests package
+RUN for i in 1 2 3 4 5 6; do mvn -B -DskipTests package && exit 0; echo "build failed, retry $i"; sleep 60; done; exit 1
 
 FROM eclipse-temurin:21-jre-alpine AS runtime
 WORKDIR /app
