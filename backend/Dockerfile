@@ -2,12 +2,21 @@
 FROM maven:3.9.9-eclipse-temurin-21 AS builder
 WORKDIR /workspace
 
-# Cache Maven dependencies before copying application source
-COPY pom.xml .
+# Cache Maven dependencies before copying application source.
+# Each step tries Google's Maven Central mirror first, then Maven Central itself (which can answer 429).
+COPY pom.xml maven-mirror-settings.xml ./
+RUN for i in 1 2 3; do \
+      mvn -B -q -s maven-mirror-settings.xml dependency:go-offline && break; \
+      mvn -B -q dependency:go-offline && break; \
+      echo "dependency download failed, retry $i"; sleep 30; \
+    done; true
 
-RUN for i in 1 2 3 4 5 6; do mvn -B -q dependency:go-offline && break; echo "dependency download failed, retry $i"; sleep 45; done; true
 COPY src ./src
-RUN for i in 1 2 3 4 5 6; do mvn -B -DskipTests package && exit 0; echo "build failed, retry $i"; sleep 60; done; exit 1
+RUN for i in 1 2 3; do \
+      mvn -B -s maven-mirror-settings.xml -DskipTests package && exit 0; \
+      mvn -B -DskipTests package && exit 0; \
+      echo "build failed, retry $i"; sleep 30; \
+    done; exit 1
 
 FROM eclipse-temurin:21-jre-alpine AS runtime
 WORKDIR /app
