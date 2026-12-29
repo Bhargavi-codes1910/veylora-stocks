@@ -1,5 +1,5 @@
 import { SIGNUPS_ENABLED } from '../lib/featureFlags';
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState, useRef } from 'react';
 import {
   User,
   createUserWithEmailAndPassword,
@@ -96,6 +96,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [profileLoading, setProfileLoading] = useState(false);
   const [selectedCountry, setSelectedCountryState] = useState<CountryCode>('US');
+  // Kept in a ref so changing the country in the UI does not re-run the auth listener,
+  // which would reload the saved profile and reset the country back.
+  const selectedCountryRef = useRef<CountryCode>(selectedCountry);
+  useEffect(() => {
+    selectedCountryRef.current = selectedCountry;
+  }, [selectedCountry]);
   const [serverVerification, setServerVerification] = useState<ServerSessionVerification | null>(null);
 
   const writeAuditLog = useCallback(
@@ -253,7 +259,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (firebaseUser) {
           await verifySessionWithServer(firebaseUser);
           if (firebaseUser.emailVerified) {
-            await syncVerifiedUserProfile(firebaseUser, selectedCountry);
+            await syncVerifiedUserProfile(firebaseUser, selectedCountryRef.current);
           } else {
             setProfile(null);
           }
@@ -268,7 +274,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       }
     });
     return unsubscribe;
-  }, [selectedCountry, syncVerifiedUserProfile, verifySessionWithServer]);
+  }, [syncVerifiedUserProfile, verifySessionWithServer]);
 
   const setSelectedCountry = useCallback((country: CountryCode) => {
     setSelectedCountryState(country);
