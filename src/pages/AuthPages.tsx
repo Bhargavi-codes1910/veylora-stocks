@@ -708,7 +708,7 @@ const TERMS_SECTIONS: LegalSection[] = [
     body: [
       'Paid plans (Pro, Premium, Teams) are billed monthly in Indian rupees (India) or US dollars (United States). Payments are processed by third-party payment providers (Razorpay and, where available, Stripe). We never receive or store your card number or CVV.',
       'Paid subscriptions are not yet commercially available. While payments run in test mode, no real money is charged.',
-      'You can cancel at any time; access continues until the end of the paid period. Refunds: [refund policy to be confirmed by APPLETTEK].',
+      'You can cancel at any time; access continues until the end of the paid period. Refunds [proposed, to be approved by APPLETTEK]: a refund request made within 7 days of your first payment for a plan will be considered; renewal payments are not refundable except where required by law; duplicate or erroneous charges are refunded in full. Contact info@applettek.com to request a refund.',
     ],
   },
   {
@@ -782,7 +782,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
   {
     title: '5. How long we keep it',
     body: [
-      'We keep account data while your account is active. After you request deletion we delete or anonymize it within [retention period to be confirmed], except records we must keep for tax, accounting or legal reasons (for example invoices and payment records) for [legal retention period to be confirmed].',
+      'We keep account data while your account is active. After you request deletion we delete or anonymize it within 30 days [proposed, to be approved by APPLETTEK], except records we must keep for tax, accounting or legal reasons (for example invoices and payment records), which we keep for the period required by applicable law [period to be confirmed by legal counsel].',
     ],
   },
   {

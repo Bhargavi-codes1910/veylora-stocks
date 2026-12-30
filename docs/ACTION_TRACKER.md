@@ -56,8 +56,18 @@ Trademark clearance of the name · SEC/Texas regulatory classification · market
 
 ## D. Sign-up control
 
+**Current state (29 Dec 2026): new registrations are PAUSED** (`VITE_SIGNUPS_ENABLED=false`) pending the legal items below, in line with the review's "production onboarding: HOLD". Existing accounts can still sign in. To reopen, set it to `true` and redeploy.
+
 New registrations can be closed by setting `VITE_SIGNUPS_ENABLED=false` in `.env.production` and redeploying. This is an app-level switch only. To also block sign-ups in Firebase itself, use Firebase Console > Authentication > Settings > User actions (if available on the project's plan).
 
-## E. Release decision (as stated in the review; unchanged by this work)
+## E. Findings about the APPLETTEK website (checked 29 Dec 2026)
+
+- The contact page header on applettek.com shows leftover website-template placeholders (a Gmail address, a +125 number, a UK map code, lorem ipsum). These are **not** company details and are not used in Veylora. The real contact details used are info@applettek.com and +1 (847) 722-4913.
+- The website footer credits "ALL DGM Solutions". Whether this is the registered legal entity or the web agency is **unconfirmed**; Veylora legal pages keep "APPLETTEK" until MGMT confirms the registered entity name and address.
+- applettek.com privacy policy is the unedited WordPress template (comments, Gravatar). It does not describe Veylora and was not reused. Veylora has its own draft policy.
+- No grievance officer, governing law, terms or refund policy is published on applettek.com. These need MGMT/LEGAL decisions.
+- UK GDPR applies only if Veylora serves UK users; supported regions are India and the US. LEGAL to confirm.
+
+## F. Release decision (as stated in the review; unchanged by this work)
 
 Public demo without new account collection: conditional GO · Production onboarding: HOLD · Paid subscriptions: NO-GO · Live market data: NO-GO · AI recommendations: HOLD.
