@@ -744,7 +744,7 @@ const TERMS_SECTIONS: LegalSection[] = [
   {
     title: '11. Governing law and contact',
     body: [
-      'Governing law and jurisdiction: [to be confirmed by legal counsel]. Contact APPLETTEK at info@applettek.com or +1 (847) 722-4913. Postal address: [to be added].',
+      'Governing law and jurisdiction: [to be confirmed by legal counsel]. Contact APPLETTEK at info@applettek.com or +1 (847) 722-4913. Postal address: PV3M+X68, Welshpool, United Kingdom (APPLETTEK also operates from Hyderabad, India).',
     ],
   },
 ];
@@ -807,7 +807,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
   {
     title: '9. Children, changes and contact',
     body: [
-      'Veylora is not intended for anyone under 18. We will post updates to this policy on this page. Contact: info@applettek.com, +1 (847) 722-4913. Postal address: [to be added].',
+      'Veylora is not intended for anyone under 18. We will post updates to this policy on this page. Contact: info@applettek.com, +1 (847) 722-4913. Postal address: PV3M+X68, Welshpool, United Kingdom (APPLETTEK also operates from Hyderabad, India).',
     ],
   },
 ];

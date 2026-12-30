@@ -42,12 +42,12 @@ Trademark clearance of the name · SEC/Texas regulatory classification · market
 | 12 | Validate Firestore rules, RBAC, API security, user isolation | P0 | DEV + SEC | 31 Jan 2027 | Open | Not tested | Rules test run and review report |
 | P1-a | Show data sources and timestamps; label demo/delayed/real-time | P1 | DEV | 15 Jan 2027 | Partly done (demo labels exist) | Not tested | Screenshots per data type |
 | P1-b | Verify market holidays, early closes, DST | P1 | DEV | 31 Jan 2027 | Open | Not tested | Test cases for NSE/BSE/NYSE/NASDAQ |
-| P1-c | Test verification, password recovery, Google sign-in | P1 | DEV | 10 Jan 2027 | Verification works; others open | Partly tested | Test log |
+| P1-c | Test verification, password recovery, Google sign-in | P1 | DEV | 10 Jan 2027 | Done: developer confirmed email verification, password reset and Google sign-in work (29 Dec 2026) | Confirmed by developer; not independently tested | Test log |
 | P1-d | Account and data deletion | P1 | DEV + LEGAL | 31 Jan 2027 | Built, awaiting deploy and live test (Dashboard > Profile & Region > Delete account). Payment records kept anonymized | Not tested live | Test deletion with a throwaway account; retention wording approved by LEGAL |
 | P1-e | Alert create/modify/cancel/delivery | P1 | DEV | 31 Jan 2027 | Create and pause/delete shown in demo; delivery not built | Partly tested | Delivery test |
 | P1-f | Enforce subscription limits | P1 | DEV | 31 Jan 2027 | Alert limit enforced in the app (not server-side). Watchlist count and team seats not enforced (single watchlist, no team accounts yet) | Not tested live | Create alerts past the limit on Free plan |
 | P1-g | Cancellation, refunds, payment history | P1 | DEV | 15 Jan 2027 | Built; cancellation and refund untested | Payment history seen | Test-mode cancel and refund runs |
-| P1-h | Official contact information and support | P1 | MGMT (details) + DEV | 10 Jan 2027 | Interim contact added (info@applettek.com, +1 (847) 722-4913) in footer, Terms and Privacy. Still needed: postal address, grievance officer name | Pending live check | Footer and legal pages show contact |
+| P1-h | Official contact information and support | P1 | MGMT (details) + DEV | 10 Jan 2027 | Done: info@applettek.com, +1 (847) 722-4913 in footer, Terms and Privacy; postal address supplied by management added to Terms and Privacy. Still needed: grievance officer name | Seen live | Footer and legal pages show contact |
 | P1-i | Mobile, accessibility, performance | P1 | DEV | 15 Feb 2027 | Open | Not tested | Lighthouse and device test report |
 | P1-j | Friendly errors when backend is unavailable | P1 | DEV | 15 Jan 2027 | Partly done (loading and error messages on billing pages) | Partly tested | Outage simulation |
 | AI | No AI claims until built and approved | P0 | MGMT + DEV | Ongoing | Compliant today | Source search | Release checklist |
@@ -60,13 +60,14 @@ Trademark clearance of the name · SEC/Texas regulatory classification · market
 
 New registrations can be closed by setting `VITE_SIGNUPS_ENABLED=false` in `.env.production` and redeploying. This is an app-level switch only. To also block sign-ups in Firebase itself, use Firebase Console > Authentication > Settings > User actions (if available on the project's plan).
 
-## E. Findings about the APPLETTEK website (checked 29 Dec 2026)
+## E. Company details used on the legal pages
 
-- The contact page header on applettek.com shows leftover website-template placeholders (a Gmail address, a +125 number, a UK map code, lorem ipsum). These are **not** company details and are not used in Veylora. The real contact details used are info@applettek.com and +1 (847) 722-4913.
-- The website footer credits "ALL DGM Solutions". Whether this is the registered legal entity or the web agency is **unconfirmed**; Veylora legal pages keep "APPLETTEK" until MGMT confirms the registered entity name and address.
-- applettek.com privacy policy is the unedited WordPress template (comments, Gravatar). It does not describe Veylora and was not reused. Veylora has its own draft policy.
-- No grievance officer, governing law, terms or refund policy is published on applettek.com. These need MGMT/LEGAL decisions.
-- UK GDPR applies only if Veylora serves UK users; supported regions are India and the US. LEGAL to confirm.
+- Contact: info@applettek.com, +1 (847) 722-4913 (applettek.com contact section).
+- Postal address: as supplied by management (PV3M+X68, Welshpool, United Kingdom; operations also in Hyderabad, India).
+- Not used: other items on the applettek.com contact header (a Gmail address, a "+125" number) look like website-template leftovers.
+- applettek.com privacy policy is the unedited WordPress template and does not describe Veylora; Veylora has its own draft.
+- Still undecided by management: grievance officer, governing law, approval of the proposed refund (7 days) and retention (30 days) wording, registered entity name, legal review.
+- UK GDPR applies only if Veylora serves UK users (supported regions: India, US). LEGAL to confirm.
 
 ## F. Release decision (as stated in the review; unchanged by this work)
 
