@@ -67,7 +67,19 @@ New registrations can be closed by setting `VITE_SIGNUPS_ENABLED=false` in `.env
 - Not used: other items on the applettek.com contact header (a Gmail address, a "+125" number) look like website-template leftovers.
 - applettek.com privacy policy is the unedited WordPress template and does not describe Veylora; Veylora has its own draft.
 - Decisions received from management (29 Dec 2026): Grievance Officer = Ramakrishna Atmakuri, hr@applettek.com (email written as hr@appettek.com in the message; treated as a typo because the company website uses applettek.com); governing law = Texas (Texas-based S corporation); refunds = not refundable once paid; entity name = Applettek.
-- Still open: approval of the proposed 30-day data deletion wording, exact registered entity name with suffix (for example Inc. or LLC), and **legal counsel review** of Terms and Privacy (pages stay marked as drafts until then).
+- 30-day data deletion approved by the developer on 1 Jan 2027 (wording finalised).
+- Still open (cannot be closed by development): exact registered entity name with suffix (for example Inc. or LLC), and **legal counsel review** of Terms and Privacy (pages stay marked as drafts until then).
+
+### Items that need outside parties (not closable by the developer)
+
+| Item | Who must do it | Evidence to close |
+|---|---|---|
+| 01 Trademark clearance and final name | MGMT + trademark attorney | Search report, approved name |
+| 04/05 Legal review of Terms and Privacy | LEGAL counsel | Signed-off text, then remove the draft banner |
+| 07 Market data licence | MGMT + data vendor | Signed licence before enabling live prices |
+| 08 SEC and Texas classification | LEGAL counsel | Written opinion |
+| 10 Penetration test | External security firm | Test report and fixes |
+| 11 Paid plans go-live | MGMT (after 04, 05, 07, 08, 10) | Written approval, live Razorpay KYC, live keys, `LIVE_PAYMENTS_ENABLED=true` |
 - UK GDPR applies only if Veylora serves UK users (supported regions: India, US). LEGAL to confirm.
 
 ## F. Release decision (as stated in the review; unchanged by this work)

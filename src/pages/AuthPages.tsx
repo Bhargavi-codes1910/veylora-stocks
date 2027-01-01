@@ -782,7 +782,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
   {
     title: '5. How long we keep it',
     body: [
-      'We keep account data while your account is active. After you request deletion we delete or anonymize it within 30 days [proposed, to be approved by APPLETTEK], except records we must keep for tax, accounting or legal reasons (for example invoices and payment records), which we keep for the period required by applicable law [period to be confirmed by legal counsel].',
+      'We keep account data while your account is active. After you request deletion we delete or anonymize it within 30 days, except records we must keep for tax, accounting or legal reasons (for example invoices and payment records), which we keep for the period required by applicable law [period to be confirmed by legal counsel].',
     ],
   },
   {
