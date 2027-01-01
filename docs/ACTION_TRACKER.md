@@ -31,8 +31,8 @@ Trademark clearance of the name · SEC/Texas regulatory classification · market
 | 01 | Trademark check; finalize product name | P0 | MGMT + LEGAL | 15 Jan 2027 | Open (not a code task) | Not tested | Trademark search report; approved name |
 | 02 | Sync USA pricing | P0 | DEV | 30 Dec 2026 | Fixed, awaiting deploy | Code verified; pending live retest | Screenshot home vs pricing page |
 | 03 | Sync India pricing | P0 | DEV | 30 Dec 2026 | Fixed, awaiting deploy | Code verified; pending live retest | Screenshot home vs pricing page |
-| 04 | Complete Terms of Service | P0 | LEGAL + DEV | 20 Jan 2027 | Draft written; legal review pending | Not legally reviewed | Signed-off text published |
-| 05 | Complete Privacy Policy | P0 | LEGAL + DEV | 20 Jan 2027 | Draft written; legal review pending | Not legally reviewed | Signed-off text published |
+| 04 | Complete Terms of Service | P0 | LEGAL + DEV | 20 Jan 2027 | Draft complete with management decisions (Texas law, no refunds, grievance officer); legal review pending | Not legally reviewed | Signed-off text published |
+| 05 | Complete Privacy Policy | P0 | LEGAL + DEV | 20 Jan 2027 | Draft complete with grievance officer named; legal review pending | Not legally reviewed | Signed-off text published |
 | 06 | Financial disclaimer on all pages | P0 | DEV (+ LEGAL approval) | 30 Dec 2026 | Fixed, awaiting deploy; wording needs legal approval and brand update | Pending live check | Footer on every page |
 | 07 | Market data licensing before live prices | P0 | MGMT + LEGAL | 31 Jan 2027 | Open; live data stays disabled | n/a | Signed data licence |
 | 08 | SEC and Texas compliance | P0 | LEGAL | 31 Jan 2027 | Open (not a code task) | Not tested | Counsel opinion |
@@ -66,7 +66,8 @@ New registrations can be closed by setting `VITE_SIGNUPS_ENABLED=false` in `.env
 - Postal address: as supplied by management (PV3M+X68, Welshpool, United Kingdom; operations also in Hyderabad, India).
 - Not used: other items on the applettek.com contact header (a Gmail address, a "+125" number) look like website-template leftovers.
 - applettek.com privacy policy is the unedited WordPress template and does not describe Veylora; Veylora has its own draft.
-- Still undecided by management: grievance officer, governing law, approval of the proposed refund (7 days) and retention (30 days) wording, registered entity name, legal review.
+- Decisions received from management (29 Dec 2026): Grievance Officer = Ramakrishna Atmakuri, hr@applettek.com (email written as hr@appettek.com in the message; treated as a typo because the company website uses applettek.com); governing law = Texas (Texas-based S corporation); refunds = not refundable once paid; entity name = Applettek.
+- Still open: approval of the proposed 30-day data deletion wording, exact registered entity name with suffix (for example Inc. or LLC), and **legal counsel review** of Terms and Privacy (pages stay marked as drafts until then).
 - UK GDPR applies only if Veylora serves UK users (supported regions: India, US). LEGAL to confirm.
 
 ## F. Release decision (as stated in the review; unchanged by this work)

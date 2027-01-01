@@ -679,7 +679,7 @@ const TERMS_SECTIONS: LegalSection[] = [
   {
     title: '1. About Veylora',
     body: [
-      'Veylora is a stock market monitoring and price alert service provided by APPLETTEK ("we", "us"). It lets you explore market information for India (NSE, BSE) and the United States (NASDAQ, NYSE), keep watchlists, set price alerts and manage a subscription.',
+      'Veylora is a stock market monitoring and price alert service provided by APPLETTEK, a Texas-based company ("we", "us"). It lets you explore market information for India (NSE, BSE) and the United States (NASDAQ, NYSE), keep watchlists, set price alerts and manage a subscription.',
       'Veylora is currently an early preview. Some data and features are demonstrations and are labelled as such.',
     ],
   },
@@ -708,7 +708,7 @@ const TERMS_SECTIONS: LegalSection[] = [
     body: [
       'Paid plans (Pro, Premium, Teams) are billed monthly in Indian rupees (India) or US dollars (United States). Payments are processed by third-party payment providers (Razorpay and, where available, Stripe). We never receive or store your card number or CVV.',
       'Paid subscriptions are not yet commercially available. While payments run in test mode, no real money is charged.',
-      'You can cancel at any time; access continues until the end of the paid period. Refunds [proposed, to be approved by APPLETTEK]: a refund request made within 7 days of your first payment for a plan will be considered; renewal payments are not refundable except where required by law; duplicate or erroneous charges are refunded in full. Contact info@applettek.com to request a refund.',
+      'You can cancel at any time; access continues until the end of the paid period. Refunds: all payments are final and non-refundable once paid, except where a refund is required by applicable law. Cancelling stops future renewals but does not refund the current period. Questions about a charge: info@applettek.com.',
     ],
   },
   {
@@ -744,7 +744,7 @@ const TERMS_SECTIONS: LegalSection[] = [
   {
     title: '11. Governing law and contact',
     body: [
-      'Governing law and jurisdiction: [to be confirmed by legal counsel]. Contact APPLETTEK at info@applettek.com or +1 (847) 722-4913. Postal address: PV3M+X68, Welshpool, United Kingdom (APPLETTEK also operates from Hyderabad, India).',
+      'These terms are governed by the laws of the State of Texas, United States, without regard to conflict-of-law rules, and disputes are subject to the courts located in Texas [county and venue wording to be confirmed by legal counsel]. This does not remove any mandatory consumer rights you have under the law of your country of residence. Contact APPLETTEK at info@applettek.com or +1 (847) 722-4913. Postal address: PV3M+X68, Welshpool, United Kingdom (APPLETTEK also operates from Hyderabad, India).',
     ],
   },
 ];
@@ -788,7 +788,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
   {
     title: '6. Your rights',
     body: [
-      'Subject to applicable law (including India\'s Digital Personal Data Protection Act, 2023, and US state privacy laws), you may request access to, correction of, or deletion of your personal data, withdraw consent, and raise a grievance. To make a request, email info@applettek.com. Grievance officer: [name to be added].',
+      'Subject to applicable law (including India\'s Digital Personal Data Protection Act, 2023, and US state privacy laws), you may request access to, correction of, or deletion of your personal data, withdraw consent, and raise a grievance. To make a request, email info@applettek.com. Grievance Officer: Ramakrishna Atmakuri, President, APPLETTEK, hr@applettek.com.',
       'You can delete your account yourself from Dashboard, Profile & Region. This removes your sign-in account, profile, watchlist and alerts and cancels any paid plan. Payment records and invoices are kept in anonymized form for tax and legal reasons, and security audit logs are retained.',
     ],
   },
