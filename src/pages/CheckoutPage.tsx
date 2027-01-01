@@ -64,7 +64,7 @@ export function CheckoutPage({ planCode, onNavigate }: CheckoutPageProps) {
           key: order.keyId,
           amount: order.amountMinor,
           currency: order.currency,
-          name: 'Veylora by APPLETTEK',
+          name: 'PulseStocks AI 360 by APPLETTEK',
           description: `${order.planName} plan — 1 month`,
           order_id: order.orderId,
           prefill: { email: order.email ?? undefined },
@@ -145,7 +145,7 @@ export function CheckoutPage({ planCode, onNavigate }: CheckoutPageProps) {
               <CountrySwitchBar />
               <p className="text-xs text-slate-600">
                 Payments for {selectedCountry === 'IN' ? 'India (INR)' : 'the United States (USD)'} are processed by{' '}
-                {providerName}. Veylora never sees or stores your card number or CVV.
+                {providerName}. PulseStocks AI 360 never sees or stores your card number or CVV.
               </p>
             </div>
 

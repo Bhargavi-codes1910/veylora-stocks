@@ -142,10 +142,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         if (!snap.exists()) {
           const regionCfg = REGION_CONFIGS[fallbackCountry];
           const safeName = sanitizeText(
-            firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'Veylora Member',
+            firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'PulseStocks Member',
             BLUEPRINT_LIMITS.displayNameMax,
           );
-          const normalizedName = safeName.length >= 2 ? safeName : 'Veylora Member';
+          const normalizedName = safeName.length >= 2 ? safeName : 'PulseStocks Member';
 
           const newProfile: UserProfile = {
             uid: firebaseUser.uid,

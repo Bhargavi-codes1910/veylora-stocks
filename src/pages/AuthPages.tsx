@@ -102,7 +102,7 @@ export function LoginPage({ onNavigate }: AuthPageProps) {
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-4">
             <span className="text-lg font-bold tracking-tight text-slate-900">
-              Veylora
+              PulseStocks AI 360
             </span>
             <ApplettekLogo size="sm" />
           </div>
@@ -215,7 +215,7 @@ export function LoginPage({ onNavigate }: AuthPageProps) {
         </button>
 
         <p className="text-center text-sm text-slate-600">
-          New to Veylora?{' '}
+          New to PulseStocks AI 360?{' '}
           <button
             type="button"
             onClick={() => onNavigate('/register')}
@@ -310,7 +310,7 @@ export function RegisterPage({ onNavigate }: AuthPageProps) {
         <div className="max-w-md mx-auto px-6 bg-white border border-slate-200 rounded-xl p-8 space-y-4 text-center">
           <h1 className="text-2xl font-bold text-slate-900">New registrations are closed</h1>
           <p className="text-sm text-slate-600">
-            Veylora is not accepting new accounts right now. Existing users can sign in as usual.
+            PulseStocks AI 360 is not accepting new accounts right now. Existing users can sign in as usual.
           </p>
           <button
             type="button"
@@ -330,13 +330,13 @@ export function RegisterPage({ onNavigate }: AuthPageProps) {
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-4">
             <span className="text-lg font-bold tracking-tight text-slate-900">
-              Veylora
+              PulseStocks AI 360
             </span>
             <ApplettekLogo size="sm" />
           </div>
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-              Create your Veylora account
+              Create your PulseStocks AI 360 account
             </h1>
             <p className="mt-1 text-sm text-slate-600">
               A product by APPLETTEK · Verified regional access
@@ -466,7 +466,7 @@ export function RegisterPage({ onNavigate }: AuthPageProps) {
               >
                 Privacy Policy
               </button>{' '}
-              of Veylora by APPLETTEK.
+              of PulseStocks AI 360 by APPLETTEK.
             </span>
           </label>
 
@@ -649,7 +649,7 @@ export function LegalPage({
           <ApplettekLogo size="sm" />
         </div>
         <h1 className="text-2xl font-bold text-slate-900">
-          {type === 'terms' ? 'Veylora Terms of Service' : 'Veylora Privacy Policy'}
+          {type === 'terms' ? 'PulseStocks AI 360 Terms of Service' : 'PulseStocks AI 360 Privacy Policy'}
         </h1>
         <p className="text-xs text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-3">
           Draft for legal review. These terms are being finalized and have not yet been approved by
@@ -677,16 +677,16 @@ interface LegalSection {
 
 const TERMS_SECTIONS: LegalSection[] = [
   {
-    title: '1. About Veylora',
+    title: '1. About PulseStocks AI 360',
     body: [
-      'Veylora is a stock market monitoring and price alert service provided by APPLETTEK, a Texas-based company ("we", "us"). It lets you explore market information for India (NSE, BSE) and the United States (NASDAQ, NYSE), keep watchlists, set price alerts and manage a subscription.',
-      'Veylora is currently an early preview. Some data and features are demonstrations and are labelled as such.',
+      'PulseStocks AI 360 is a stock market monitoring and price alert service provided by APPLETTEK, a Texas-based company ("we", "us"). It lets you explore market information for India (NSE, BSE) and the United States (NASDAQ, NYSE), keep watchlists, set price alerts and manage a subscription.',
+      'PulseStocks AI 360 is currently an early preview. Some data and features are demonstrations and are labelled as such.',
     ],
   },
   {
     title: '2. Not investment advice',
     body: [
-      'Veylora provides market monitoring, research and educational information only. It does not provide personalized investment advice, recommendations to buy, sell or hold any security, or brokerage services.',
+      'PulseStocks AI 360 provides market monitoring, research and educational information only. It does not provide personalized investment advice, recommendations to buy, sell or hold any security, or brokerage services.',
       'Market information may be delayed, illustrative or inaccurate. Investing involves risk, including loss of principal. You are solely responsible for your investment decisions and should consult a licensed adviser where appropriate.',
     ],
   },
@@ -706,7 +706,7 @@ const TERMS_SECTIONS: LegalSection[] = [
   {
     title: '5. Subscriptions and payments',
     body: [
-      'Paid plans (Pro, Premium, Teams) are billed monthly in Indian rupees (India) or US dollars (United States). Payments are processed by third-party payment providers (Razorpay and, where available, Stripe). We never receive or store your card number or CVV.',
+      'Paid plans (Pro, Premium, Teams) are billed monthly in Indian rupees (India) or US dollars (United States). Payments are processed by our third-party payment provider, Razorpay. We never receive or store your card number or CVV.',
       'Paid subscriptions are not yet commercially available. While payments run in test mode, no real money is charged.',
       'You can cancel at any time; access continues until the end of the paid period. Refunds: all payments are final and non-refundable once paid, except where a refund is required by applicable law. Cancelling stops future renewals but does not refund the current period. Questions about a charge: info@applettek.com.',
     ],
@@ -720,13 +720,13 @@ const TERMS_SECTIONS: LegalSection[] = [
   {
     title: '7. AI features',
     body: [
-      'Veylora does not currently provide AI-generated content. If AI features are added, they will be informational only, may be inaccurate, will not guarantee returns, and will not give personalized investment recommendations.',
+      'PulseStocks AI 360 does not currently provide AI-generated content. If AI features are added, they will be informational only, may be inaccurate, will not guarantee returns, and will not give personalized investment recommendations.',
     ],
   },
   {
     title: '8. Intellectual property',
     body: [
-      'Veylora, its design and software belong to APPLETTEK. Market data and logos remain the property of their respective owners. You receive a limited, non-transferable right to use the service for your personal or internal business use.',
+      'PulseStocks AI 360, its design and software belong to APPLETTEK. Market data and logos remain the property of their respective owners. You receive a limited, non-transferable right to use the service for your personal or internal business use.',
     ],
   },
   {
@@ -753,7 +753,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
   {
     title: '1. Who we are',
     body: [
-      'Veylora is operated by APPLETTEK. This policy explains what personal data we collect, why, who we share it with, how long we keep it, and your rights.',
+      'PulseStocks AI 360 is operated by APPLETTEK. This policy explains what personal data we collect, why, who we share it with, how long we keep it, and your rights.',
     ],
   },
   {
@@ -775,7 +775,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
   {
     title: '4. Who we share it with',
     body: [
-      'Service providers acting for us: Google Firebase (authentication, database and hosting), our backend and database hosting providers, and payment providers Razorpay and, where available, Stripe. They may process data in countries other than yours.',
+      'Service providers acting for us: Google Firebase (authentication, database and hosting), our backend and database hosting providers, and our payment provider Razorpay. They may process data in countries other than yours.',
       'We may disclose data where required by law or to protect rights and security.',
     ],
   },
@@ -807,7 +807,7 @@ const PRIVACY_SECTIONS: LegalSection[] = [
   {
     title: '9. Children, changes and contact',
     body: [
-      'Veylora is not intended for anyone under 18. We will post updates to this policy on this page. Contact: info@applettek.com, +1 (847) 722-4913. Postal address: PV3M+X68, Welshpool, United Kingdom (APPLETTEK also operates from Hyderabad, India).',
+      'PulseStocks AI 360 is not intended for anyone under 18. We will post updates to this policy on this page. Contact: info@applettek.com, +1 (847) 722-4913. Postal address: PV3M+X68, Welshpool, United Kingdom (APPLETTEK also operates from Hyderabad, India).',
     ],
   },
 ];

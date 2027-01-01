@@ -78,7 +78,7 @@ const SECURITY_CHECKLIST: ChecklistItem[] = [
     layer: 'Google Cloud Infrastructure',
     title: 'GCP Secret Manager, Least-Privilege Dedicated Service Identities & Cloud Run',
     status: 'requires_prod_config',
-    detail: 'Requires dedicated production GCP project, IAM role bindings, and Secret Manager rotation for Stripe/Razorpay keys.',
+    detail: 'Requires dedicated production GCP project, IAM role bindings, and Secret Manager rotation for Razorpay keys.',
   },
   {
     id: 'cloud-logging-scan',
@@ -107,7 +107,7 @@ export function SecurityPage() {
             Defense-in-Depth Security Architecture
           </h1>
           <p className="text-base text-slate-600 leading-relaxed">
-            Veylora is engineered using Google Cloud and Firebase security principles.
+            PulseStocks AI 360 is engineered using Google Cloud and Firebase security principles.
             To remain fully transparent, this page distinguishes active MVP controls
             from infrastructure items that still require production configuration and
             independent security testing.
@@ -122,7 +122,7 @@ export function SecurityPage() {
               MVP Security Posture Disclosure (Not Yet Certified)
             </p>
             <p className="leading-relaxed">
-              Veylora does not claim SOC 2, ISO 27001, PCI-DSS, or complete production
+              PulseStocks AI 360 does not claim SOC 2, ISO 27001, PCI-DSS, or complete production
               certification at this MVP stage. Sensitive payment gateways, Cloud SQL
               private networking, MFA enforcement, and formal penetration tests must be
               completed before onboarding live customer funds or regulated financial data.

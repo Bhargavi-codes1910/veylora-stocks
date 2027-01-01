@@ -13,7 +13,7 @@ export function Footer({ onNavigate }: FooterProps) {
           <div className="md:col-span-2 space-y-4">
             <div>
               <span className="text-lg font-bold tracking-tight text-slate-900">
-                Veylora
+                PulseStocks AI 360
               </span>
               <p className="mt-1.5 text-sm text-slate-600 max-w-md leading-relaxed">
                 Cross-border financial intelligence, multi-currency planning, and
@@ -150,7 +150,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <p className="mt-10 text-xs text-slate-500 leading-relaxed max-w-4xl">
           <span className="font-semibold text-slate-600">Disclaimer: </span>
-          Veylora by APPLETTEK provides stock market monitoring, research and educational information
+          PulseStocks AI 360 by APPLETTEK provides stock market monitoring, research and educational information
           only. It does not provide personalized investment advice or brokerage services. Market
           information may be delayed, illustrative or inaccurate. Investing involves risk, including
           loss of principal.
@@ -168,7 +168,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="mt-6 pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-500">
           <p>
-            © {new Date().getFullYear()} APPLETTEK. Veylora is a product by APPLETTEK.
+            © {new Date().getFullYear()} APPLETTEK. PulseStocks AI 360 is a product by APPLETTEK.
           </p>
           <p>
             Supported customer regions: India (INR · IST) & United States (USD · ET)

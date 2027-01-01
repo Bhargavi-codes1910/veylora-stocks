@@ -141,7 +141,7 @@ export function PaymentHistoryPage({ onNavigate }: PaymentHistoryPageProps) {
                 <h2 className="text-xl font-semibold text-slate-900">Invoice {invoice.invoiceNumber}</h2>
                 <p className="text-sm text-slate-600">Issued {formatDate(invoice.issuedAt)}</p>
               </div>
-              <p className="text-sm font-semibold text-slate-900">Veylora by APPLETTEK</p>
+              <p className="text-sm font-semibold text-slate-900">PulseStocks AI 360 by APPLETTEK</p>
             </div>
             <div className="text-sm text-slate-700 space-y-1">
               <p>Billed to: {invoice.customerEmail}</p>
@@ -152,7 +152,7 @@ export function PaymentHistoryPage({ onNavigate }: PaymentHistoryPageProps) {
               <tbody>
                 <tr className="border-b border-slate-100">
                   <td className="py-3">
-                    Veylora {invoice.planName} — monthly subscription
+                    PulseStocks AI 360 {invoice.planName} — monthly subscription
                     <span className="block text-xs text-slate-500">
                       {formatDate(invoice.periodStart)} to {formatDate(invoice.periodEnd)}
                     </span>

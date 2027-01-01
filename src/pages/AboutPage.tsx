@@ -15,7 +15,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
           <div className="lg:col-span-7 space-y-5">
             <div className="text-xs text-slate-500">
-              <span>About Veylora</span>
+              <span>About PulseStocks AI 360</span>
               <span className="mx-2" aria-hidden="true">·</span>
               <span>A product by APPLETTEK</span>
             </div>
@@ -23,7 +23,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               Built by APPLETTEK for transparent cross-border financial workflows.
             </h1>
             <p className="text-base text-slate-600 leading-relaxed">
-              Veylora is developed by APPLETTEK to give investors, founders, and
+              PulseStocks AI 360 is developed by APPLETTEK to give investors, founders, and
               advisory teams across India and the United States a single,
               trustworthy workspace for regional market timing, currency-aware
               planning, and verifiable account governance.
@@ -91,7 +91,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
         <div className="bg-white border border-slate-200 rounded-xl p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="text-lg font-semibold text-slate-900">
-              Explore Veylora security and pricing architecture
+              Explore PulseStocks AI 360 security and pricing architecture
             </h2>
             <p className="text-sm text-slate-600 mt-1">
               Review our India & US billing plan or inspect our security readiness checklist.

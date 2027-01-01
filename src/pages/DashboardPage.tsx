@@ -291,7 +291,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             Verify your email to activate your workspace
           </h1>
           <p className="text-sm text-slate-600 leading-relaxed">
-            For account security, Veylora requires a verified email address before
+            For account security, PulseStocks AI 360 requires a verified email address before
             storing profile records or opening protected workspace features. A
             verification link was sent to{' '}
             <strong className="text-slate-900">{user.email}</strong>.
@@ -512,7 +512,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
             <div>
               <p className="text-xs text-slate-500">Signed in account</p>
               <p className="mt-0.5 text-sm font-semibold text-slate-900 truncate">
-                {profile?.displayName || user.displayName || 'Veylora Member'}
+                {profile?.displayName || user.displayName || 'PulseStocks Member'}
               </p>
               <p className="text-xs text-slate-500 truncate">{user.email}</p>
             </div>
@@ -593,7 +593,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
           <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
             <div>
               <p className="text-xs text-slate-500">
-                Veylora / Protected Dashboard / {sidebarItems.find((i) => i.id === tab)?.label}
+                PulseStocks AI 360 / Protected Dashboard / {sidebarItems.find((i) => i.id === tab)?.label}
               </p>
               <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">
                 {sidebarItems.find((i) => i.id === tab)?.label}
@@ -761,7 +761,7 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                       Automated Payment Processing Disabled
                     </p>
                     <p className="mt-1 text-amber-900">
-                      {activeRegion.recurringProviderName}. No card numbers or CVV values are ever collected by Veylora.
+                      {activeRegion.recurringProviderName}. No card numbers or CVV values are ever collected by PulseStocks AI 360.
                     </p>
                   </div>
 
@@ -841,10 +841,10 @@ export function DashboardPage({ onNavigate }: DashboardPageProps) {
                                 className="mt-1 w-full px-3 py-2 text-sm border border-slate-300 rounded-lg"
                               >
                                 <option value="PRO">
-                                  Veylora Pro (${VEYLORA_PLANS.find((p) => p.id === 'PRO')?.usdMonthly} USD)
+                                  PulseStocks AI 360 Pro (${VEYLORA_PLANS.find((p) => p.id === 'PRO')?.usdMonthly} USD)
                                 </option>
                                 <option value="INSTITUTIONAL">
-                                  Veylora Teams (${VEYLORA_PLANS.find((p) => p.id === 'INSTITUTIONAL')?.usdMonthly} USD)
+                                  PulseStocks AI 360 Teams (${VEYLORA_PLANS.find((p) => p.id === 'INSTITUTIONAL')?.usdMonthly} USD)
                                 </option>
                               </select>
                             </div>

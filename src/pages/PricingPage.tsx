@@ -140,25 +140,25 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
           })}
         </div>
 
-        {/* Architecture: Stripe (US), Razorpay (IN), and US Zelle Policy */}
+        {/* Architecture: Razorpay (IN and US) and US Zelle Policy */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div className="bg-white border border-slate-200 rounded-xl p-7 space-y-4">
             <h2 className="text-xl font-semibold text-slate-900">
               Subscription Gateway Architecture
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Veylora uses hosted checkout and tokenized payment methods—never
+              PulseStocks AI 360 uses hosted checkout and tokenized payment methods—never
               collecting or storing raw card numbers or CVV values.
             </p>
             <div className="space-y-3 pt-2 text-sm">
               <div className="border border-slate-200 rounded-lg p-4">
                 <p className="font-semibold text-slate-900">
-                  United States Monthly Billing — Stripe
+                  United States Monthly Billing — Razorpay
                 </p>
                 <p className="mt-1 text-slate-600 text-xs leading-relaxed">
-                  Hosted Stripe Checkout with monthly subscriptions. Payments are
-                  confirmed only by signed server-side webhooks, and renewals,
-                  failed payments, cancellations and refunds are handled automatically.
+                  Card payments in US dollars through Razorpay Checkout, once international
+                  payments are enabled on our Razorpay account. Each payment covers one month
+                  and is confirmed on the server with a verified signature and signed webhooks.
                 </p>
               </div>
               <div className="border border-slate-200 rounded-lg p-4">
@@ -180,7 +180,7 @@ export function PricingPage({ onNavigate }: PricingPageProps) {
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
               Zelle does not support automatic recurring subscription billing.
-              Veylora never hardcodes personal phone numbers or payment handles in
+              PulseStocks AI 360 never hardcodes personal phone numbers or payment handles in
               client source code.
             </p>
             <ul className="space-y-2.5 text-sm text-slate-700 pt-1">

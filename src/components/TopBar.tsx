@@ -42,7 +42,7 @@ export function TopBar({ currentRoute, onNavigate }: TopBarProps) {
           onClick={() => handleNav('/')}
           className="text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] rounded"
         >
-          Veylora
+          PulseStocks AI 360
         </button>
 
         {/* Zone 2: 5 concise single-line nav links */}

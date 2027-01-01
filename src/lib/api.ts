@@ -26,7 +26,7 @@ interface ApiOptions {
 }
 
 /**
- * Calls the Veylora Spring backend. The Firebase ID token is attached as a Bearer token;
+ * Calls the PulseStocks AI 360 Spring backend. The Firebase ID token is attached as a Bearer token;
  * the backend verifies it. Nothing sensitive is logged. The Render free tier can take up to a
  * minute to wake up, so the timeout is generous.
  */

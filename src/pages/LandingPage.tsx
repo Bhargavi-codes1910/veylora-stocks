@@ -46,7 +46,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
           <div className="lg:col-span-6 flex flex-col justify-between space-y-8">
             <div className="space-y-5">
               <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
-                <span>Veylora Platform</span>
+                <span>PulseStocks AI 360 Platform</span>
                 <span aria-hidden="true">·</span>
                 <span>A product by APPLETTEK</span>
                 <span aria-hidden="true">·</span>
@@ -103,7 +103,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
               ) : (
                 <div className="w-full h-full bg-gradient-to-br from-slate-800 to-slate-950 flex flex-col justify-end p-8">
                   <Globe2 className="w-8 h-8 text-slate-300 mb-3" />
-                  <p className="text-white font-semibold">Veylora Institutional Workspace</p>
+                  <p className="text-white font-semibold">PulseStocks AI 360 Institutional Workspace</p>
                 </div>
               )}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent p-6">
@@ -172,7 +172,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
             Designed for regional precision and strict data ownership.
           </h2>
           <p className="mt-2 text-slate-600">
-            Every layer of Veylora separates regional financial preferences, verified identity, and audit accountability.
+            Every layer of PulseStocks AI 360 separates regional financial preferences, verified identity, and audit accountability.
           </p>
         </div>
 
@@ -245,14 +245,14 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
               Compliance before checkout
             </h3>
             <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              Live payment processing remains disabled until gateway onboarding and legal checks finish. Stripe (US), Razorpay (India), and admin-verified Zelle workflows are documented without exposing personal identifiers.
+              Live payment processing remains disabled until gateway onboarding and legal checks finish. Razorpay (India and US) and admin-verified Zelle workflows are documented without exposing personal identifiers.
             </p>
           </div>
 
           <div className="md:col-span-2 bg-[#0F172A] text-white rounded-xl p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="space-y-2 max-w-lg">
               <h3 className="text-xl font-semibold">
-                Ready to configure your Veylora account?
+                Ready to configure your PulseStocks AI 360 account?
               </h3>
               <p className="text-sm text-slate-300 leading-relaxed">
                 Register with Email & Password or sign in with Google. Your regional preferences and protected dashboard are isolated to your verified account.

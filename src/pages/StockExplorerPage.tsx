@@ -77,7 +77,7 @@ export function StockExplorerPage({ onNavigate }: StockExplorerPageProps) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2">
             <span className="text-xs font-medium text-[#5B21B6]">
-              Veylora Equity Monitoring · India & USA
+              PulseStocks AI 360 Equity Monitoring · India & USA
             </span>
             <h1 className="text-3xl font-bold tracking-tight text-slate-900">
               Stock Explorer

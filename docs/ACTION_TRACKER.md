@@ -28,7 +28,7 @@ Trademark clearance of the name · SEC/Texas regulatory classification · market
 
 | Defect ID | Requirement | Priority | Assigned | Target date (proposed) | Status | QA results | Closure evidence |
 |---|---|---|---|---|---|---|---|
-| 01 | Trademark check; finalize product name | P0 | MGMT + LEGAL | 15 Jan 2027 | Open (not a code task) | Not tested | Trademark search report; approved name |
+| 01 | Trademark check; finalize product name | P0 | MGMT + LEGAL | 15 Jan 2027 | Site renamed to PulseStocks AI 360 on 1 Jan 2027 on management direction. **Trademark clearance NOT done.** "AI" is in the name but the product has no AI features; marketing copy must not claim AI capabilities until built and approved | Not tested | Trademark search report; approved name |
 | 02 | Sync USA pricing | P0 | DEV | 30 Dec 2026 | Fixed, awaiting deploy | Code verified; pending live retest | Screenshot home vs pricing page |
 | 03 | Sync India pricing | P0 | DEV | 30 Dec 2026 | Fixed, awaiting deploy | Code verified; pending live retest | Screenshot home vs pricing page |
 | 04 | Complete Terms of Service | P0 | LEGAL + DEV | 20 Jan 2027 | Draft complete with management decisions (Texas law, no refunds, grievance officer); legal review pending | Not legally reviewed | Signed-off text published |
@@ -81,6 +81,12 @@ New registrations can be closed by setting `VITE_SIGNUPS_ENABLED=false` in `.env
 | 10 Penetration test | External security firm | Test report and fixes |
 | 11 Paid plans go-live | MGMT (after 04, 05, 07, 08, 10) | Written approval, live Razorpay KYC, live keys, `LIVE_PAYMENTS_ENABLED=true` |
 - UK GDPR applies only if Veylora serves UK users (supported regions: India, US). LEGAL to confirm.
+
+## G. Payment provider and sign-ups (decisions, 1 Jan 2027)
+
+- Payments: Razorpay only (India in INR; US in USD once international payments are enabled on the Razorpay account). Stripe is not used; its code stays dormant.
+- New sign-ups stay paused (`VITE_SIGNUPS_ENABLED=false`).
+- Not changed by the rename: web address (veylora-stocks.web.app), Firebase project name, backend service name. Firebase sign-in emails still show the Firebase project name; change it in Firebase Console > Authentication > Templates.
 
 ## F. Release decision (as stated in the review; unchanged by this work)
 

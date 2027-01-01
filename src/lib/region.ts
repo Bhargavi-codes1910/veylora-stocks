@@ -58,7 +58,7 @@ export const VEYLORA_PLANS: PlanPricing[] = [
   {
     id: 'FREE_PREVIEW',
     name: 'Standard Preview',
-    audience: 'For individual investors evaluating Veylora',
+    audience: 'For individual investors evaluating PulseStocks AI 360',
     inrMonthly: 0,
     usdMonthly: 0,
     limits: '1 cross-border workspace · Schedule & currency tools',
@@ -70,7 +70,7 @@ export const VEYLORA_PLANS: PlanPricing[] = [
   },
   {
     id: 'PRO',
-    name: 'Veylora Pro',
+    name: 'PulseStocks AI 360 Pro',
     audience: 'For cross-border India & US professionals',
     inrMonthly: 249,
     usdMonthly: 4,
@@ -83,7 +83,7 @@ export const VEYLORA_PLANS: PlanPricing[] = [
   },
   {
     id: 'INSTITUTIONAL',
-    name: 'Veylora Teams',
+    name: 'PulseStocks AI 360 Teams',
     audience: 'For family offices & advisory teams',
     inrMonthly: 1499,
     usdMonthly: 20,

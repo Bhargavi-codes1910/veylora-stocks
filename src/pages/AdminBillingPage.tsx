@@ -93,9 +93,9 @@ export function AdminBillingPage({ onNavigate }: AdminBillingPageProps) {
         {notice && <p className="text-sm text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-lg p-3">{notice}</p>}
 
         <section className="bg-white border border-slate-200 rounded-xl p-6 space-y-3">
-          <h2 className="text-lg font-semibold text-slate-900">USD plan prices (Stripe)</h2>
+          <h2 className="text-lg font-semibold text-slate-900">USD plan prices</h2>
           <p className="text-xs text-slate-600">
-            Set your own USD price per month. Stripe checkout stays unavailable for a plan until it has a USD price.
+            Set your own USD price per month. USD checkout stays unavailable for a plan until it has a USD price.
           </p>
           <div className="flex flex-wrap gap-2 items-center">
             <select
